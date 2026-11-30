@@ -137,7 +137,7 @@
     var lang = resolveLocale(requested, supported);
     var root = document.documentElement;
     root.lang = lang;
-    root.dir = lang === "ar" || lang === "he" ? "rtl" : "ltr";
+    root.dir = lang === "ar" || lang === "he" || lang === "ur" ? "rtl" : "ltr";
 
     var title = textFrom(root, "data-title-", lang);
     var description = textFrom(root, "data-description-", lang);
