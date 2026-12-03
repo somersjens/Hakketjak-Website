@@ -237,11 +237,12 @@ def render(text: str, lang: str, mail: str | None = None, page: str | None = Non
     return "".join(out)
 
 
-def spans(values: dict[str, str], mail: str | None = None) -> str:
-    return "".join(
-        f'<span class="{lang}">{render(values[lang], lang, mail=mail)}</span>'
-        for lang in LANGS
-    )
+def spans(values: dict[str, str], mail: str | None = None, mail_for=None) -> str:
+    parts = []
+    for lang in LANGS:
+        link = mail_for(lang) if mail_for else mail
+        parts.append(f'<span class="{lang}">{render(values[lang], lang, mail=link)}</span>')
+    return "".join(parts)
 
 
 def attrs(prefix: str, values: dict[str, str]) -> str:
@@ -260,7 +261,7 @@ def page_anchor(label: str) -> str:
 
 
 def policy_html(text: dict[str, str], lang: str) -> str:
-    mail = mail_anchor(f"{APP_NAME} privacy")
+    mail = mail_anchor(f"{name_for(lang)} privacy")
     page = page_anchor(apply_name(text["page"], lang))
 
     def p(key: str) -> str:
@@ -325,12 +326,19 @@ def brand_spans() -> str:
     return "".join(f'<span class="{lang}">{esc(name_for(lang))}</span>' for lang in LANGS)
 
 
+def brand_aria() -> str:
+    labels = " ".join(
+        f'data-aria-label-{lang}="{attr(name_for(lang))}"' for lang in LANGS
+    )
+    return f'aria-label="{attr(name_for("nl"))}" {labels}'
+
+
 def footer(labels: dict) -> str:
     brand = brand_spans()
     return f"""  <footer class="container">
     <div class="footer">
       <div>© 2026 <a href="/">Hakketjak</a> · {brand}</div>
-      <nav class="links" aria-label="{attr(APP_NAME)}">
+      <nav class="links" {brand_aria()}>
         <a href="/dino-time/">{brand}</a>
         <a href="/dino-time/privacy/">{spans(labels["Privacy"])}</a>
         <a href="/dino-time/contact/">{spans(labels["Contact"])}</a>
@@ -342,7 +350,7 @@ def footer(labels: dict) -> str:
 
 def icon(alts: dict) -> str:
     return (
-        f'<img src="/assets/dino-time/app-icon-for-promo.png" width="1024" height="1024" alt="{attr(APP_NAME)}" '
+        f'<img src="/assets/dino-time/app-icon-for-promo.png" width="1024" height="1024" alt="{attr(apply_name(alts["nl"], "nl"))}" '
         f'{attrs("data-alt-", alts)}>'
     )
 
@@ -363,7 +371,7 @@ def build_promo(data, ui, options, language) -> str:
             language,
         ),
         f"""  <main class="container">
-    <section aria-label="{attr(APP_NAME)}">
+    <section {brand_aria()}>
       <article class="card hero-card">
         <div class="hero">
           <div class="icon-wrap">
@@ -457,7 +465,6 @@ def build_contact(data, ui, options, language) -> str:
         ensure_ascii=False,
         separators=(",", ":"),
     ).replace("<", "\\u003c")
-    mail = mail_anchor(APP_NAME)
     parts = [
         header(
             titles["nl"],
@@ -468,7 +475,7 @@ def build_contact(data, ui, options, language) -> str:
             language,
         ),
         f"""  <main class="container">
-    <section aria-label="{attr(APP_NAME)}">
+    <section {brand_aria()}>
       <article class="card hero-card">
         <div class="hero">
           <div class="icon-wrap">
@@ -476,7 +483,7 @@ def build_contact(data, ui, options, language) -> str:
           </div>
           <div>
             <h1>{spans(labels["Contact"])}</h1>
-            <p class="lead">{spans(contact["lead"], mail)}</p>
+            <p class="lead">{spans(contact["lead"], mail_for=lambda lang: mail_anchor(name_for(lang)))}</p>
             <div class="cta">
               <a class="btn" href="{STORE}" target="_blank" rel="noopener noreferrer">App Store</a>
               <a class="btn secondary" href="/dino-time/">{spans(labels["Informatie"])}</a>
@@ -626,7 +633,7 @@ def build_privacy(data, ui, options, language) -> str:
             language,
         ),
         f"""  <main class="container">
-    <section aria-label="{attr(APP_NAME)}">
+    <section {brand_aria()}>
       <article class="card hero-card">
         <div class="hero">
           <div class="icon-wrap">

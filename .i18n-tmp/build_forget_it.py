@@ -239,7 +239,7 @@ def header(title: str, description: str, titles: dict, descriptions: dict, optio
   <meta name="description" content="{attr(description)}">
   <meta name="theme-color" content="#e8f0fa">
   <link rel="icon" type="image/png" href="/assets/forget-it/app-icon.png">
-  <link rel="stylesheet" href="/assets/site.css?v=22">
+  <link rel="stylesheet" href="/assets/site.css?v=23">
 </head>
 <body class="tone-forget">
   <div class="language-shell">
@@ -346,7 +346,7 @@ def build_promo(data, ui, options, language) -> str:
   </main>
 """,
         footer(labels),
-        '  <script src="/assets/site.js?v=6"></script>\n\n</body>\n</html>\n',
+        '  <script src="/assets/site.js?v=7"></script>\n\n</body>\n</html>\n',
     ]
     return "".join(parts)
 
@@ -459,7 +459,7 @@ def build_contact(data, ui, options, language) -> str:
   </main>
 """,
         footer(labels),
-        f"""  <script src="/assets/site.js?v=6"></script>
+        f"""  <script src="/assets/site.js?v=7"></script>
   <script>
     (function () {{
       var form = document.getElementById("contact-form");
@@ -577,7 +577,7 @@ def build_privacy(data, ui, options, language) -> str:
   </main>
 """,
         footer(labels),
-        '  <script src="/assets/site.js?v=6"></script>\n\n</body>\n</html>\n',
+        '  <script src="/assets/site.js?v=7"></script>\n\n</body>\n</html>\n',
     ]
     return "".join(parts)
 
