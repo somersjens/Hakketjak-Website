@@ -3,6 +3,7 @@ const books = [
     title: ["A Queen", "to Come"],
     series: "Prequel Trilogy · Book 1",
     cover: "queen",
+    turnLight: "#edc290",
     hook: "Five siblings in magic. An ancient power reborn. A queen they must bring home alive.",
     summary: "Raised as a human, Gayle Mendosa has no idea she carries the first Affinite queen’s magic. A Dark King wants it for himself. Can the five Asters bring her home alive?",
     kindle: "B09592JB5V",
@@ -13,6 +14,7 @@ const books = [
     title: ["A World", "to Lose"],
     series: "Prequel Trilogy · Book 2",
     cover: "world",
+    turnLight: "#f1cb88",
     hook: "A Dark King makes his move in North America, where the Asters are about to discover how much they stand to lose.",
     summary: "The Asters are still reeling when a Dark King makes his move. Their search for answers leads Sky and Sophie into the North American Underworld, and into his hands.",
     kindle: "B095CXDYTD",
@@ -23,6 +25,7 @@ const books = [
     title: ["A Threat", "to Remain"],
     series: "Prequel Trilogy · Book 3",
     cover: "threat",
+    turnLight: "#d7b4ff",
     hook: "Their mission has split them up. To survive the North American Underworld, the Asters will have to find a way back to each other.",
     summary: "The Asters are separated and two of them are behind bars. Getting everyone out alive means trusting each other and using their magic in ways they’ve never tried.",
     kindle: "B0993ZWBKR",
@@ -33,6 +36,7 @@ const books = [
     title: ["From Fury", "Reborn"],
     series: "Asters Original Series · Book 1",
     cover: "fury",
+    turnLight: "#c6eb94",
     hook: "A rescue mission takes the five Asters deep into the Amazon, where two enemies stand between them and a way home.",
     summary: "A Disciple attack in the Amazon rainforest leaves a single known survivor. The Asters head into the jungle to find out what happened, with Darkness on their trail.",
     kindle: "B0B6STK9MG",
@@ -43,6 +47,7 @@ const books = [
     title: ["A Crown", "Denied"],
     series: "Asters Original Series · Book 2",
     cover: "crown",
+    turnLight: "#a3d8ff",
     hook: "Back on Saluverus, Gayle and the Asters prepare for a rematch while old loyalties begin to fray.",
     summary: "Gayle returns to Saluverus as the Asters prepare to face King Kyra again. They need to work together, even as Gayle challenges the traditions that made them who they are.",
     kindle: "B0BSLP4HBP",
@@ -53,6 +58,7 @@ const books = [
     title: ["Electric", "Storm"],
     series: "Asters Original Series · Book 3",
     cover: "storm",
+    turnLight: "#ffdb75",
     hook: "War is coming, and Sophie has ten days to help Gayle master her powers before the Asters lose theirs.",
     summary: "Aster magic is fading. Sophie has ten days to help Gayle control hers before war breaks out. With the Affinites divided, the Asters have little room for error.",
     kindle: "B0FXXQJ9GV",
@@ -65,6 +71,10 @@ const carousel = document.querySelector("[data-carousel]");
 const purchase = document.querySelector("#order");
 const swipeArea = carousel.querySelector("[data-swipe]");
 const book = carousel.querySelector("[data-book]");
+const bookMotion = carousel.querySelector("[data-book-motion]");
+const magic = carousel.querySelector("[data-book-magic]");
+const heroCopy = carousel.querySelector(".hero-copy");
+const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)");
 const front = carousel.querySelector("[data-front]");
 const back = carousel.querySelector("[data-back]");
 const cover = carousel.querySelector("[data-cover]");
@@ -79,6 +89,8 @@ let currentIndex = 0;
 let flipped = false;
 let gesture;
 let suppressCoverClick = false;
+let turnAnimations = [];
+let bookEcho;
 
 const bookName = index => books[index].title.join(" ");
 const amazonEdition = asin => `https://www.amazon.nl/dp/${asin}`;
@@ -106,9 +118,53 @@ function setFlipped(showBack) {
   flipLabel.textContent = showBack ? "Show front" : "Flip book";
 }
 
+function animateBookTurn(direction, light) {
+  turnAnimations.forEach(animation => animation.cancel());
+  bookEcho?.remove();
+
+  const echo = (flipped ? back : front).cloneNode(true);
+  echo.removeAttribute("id");
+  for (const element of [echo, ...echo.querySelectorAll("*")]) {
+    for (const key of Object.keys(element.dataset)) delete element.dataset[key];
+  }
+  echo.classList.add("book-echo");
+  echo.setAttribute("aria-hidden", "true");
+  swipeArea.append(echo);
+  bookEcho = echo;
+
+  const easing = "cubic-bezier(.22,.65,.29,1)";
+  const departure = echo.animate([
+    { opacity: .9, transform: "translateX(0) scale(1)" },
+    { opacity: 0, transform: `translateX(${-direction * 36}px) rotateY(${direction * 11}deg) scale(.93)` },
+  ], { duration: 380, easing });
+  departure.onfinish = () => echo.remove();
+
+  magic.style.setProperty("--turn-light", light);
+  turnAnimations = [
+    departure,
+    bookMotion.animate([
+      { opacity: .18, transform: `translateX(${direction * 38}px) rotateY(${-direction * 18}deg) scale(.95)` },
+      { opacity: 1, transform: "translateX(0) rotateY(0) scale(1)" },
+    ], { duration: 540, easing }),
+    magic.animate([
+      { opacity: 0, transform: `translate(-50%, -50%) rotate(${-direction * 32}deg) scale(.69)` },
+      { opacity: .85, offset: .26 },
+      { opacity: 0, transform: `translate(-50%, -50%) rotate(${direction * 36}deg) scale(1.13)` },
+    ], { duration: 690, easing }),
+    heroCopy.animate([
+      { opacity: .45, transform: "translateY(7px)" },
+      { opacity: 1, transform: "translateY(0)" },
+    ], { duration: 390, easing }),
+  ];
+}
+
 function selectBook(index) {
   const nextIndex = (index + books.length) % books.length;
   if (nextIndex === currentIndex) return;
+
+  if (!reducedMotion.matches && magic && typeof bookMotion?.animate === "function") {
+    animateBookTurn(Math.sign(index - currentIndex), books[nextIndex].turnLight);
+  }
   currentIndex = nextIndex;
 
   // Present each newly selected title with its front facing the reader.
@@ -200,3 +256,27 @@ updateBook();
 for (const control of [coverButton, previous, next, carousel.querySelector("[data-controls]")]) {
   control.hidden = false;
 }
+
+function openCharacterProfile(hash) {
+  const profile = document.getElementById(hash.slice(1));
+  if (profile?.matches("details.character")) profile.open = true;
+}
+
+document.querySelector(".team-grid").addEventListener("click", event => {
+  const profileLink = event.target.closest('a[href^="#aster-"]');
+  if (profileLink && !event.metaKey && !event.ctrlKey && !event.shiftKey && !event.altKey) {
+    openCharacterProfile(profileLink.hash);
+  }
+});
+
+window.addEventListener("hashchange", () => openCharacterProfile(window.location.hash));
+openCharacterProfile(window.location.hash);
+
+// Keep the opening cover high priority, then warm the cache for the other selections.
+window.addEventListener("load", () => {
+  for (const entry of books.slice(1)) {
+    const image = new Image();
+    image.fetchPriority = "low";
+    image.src = `assets/${entry.cover}.webp`;
+  }
+}, { once: true });
