@@ -257,7 +257,8 @@ for (const control of [coverButton, previous, next, carousel.querySelector("[dat
   control.hidden = false;
 }
 
-const wideProfiles = window.matchMedia("(min-width: 64.0625rem)");
+// Keep this boundary aligned with the single-column profile styles.
+const wideProfiles = window.matchMedia("(min-width: 70rem)");
 
 for (const group of document.querySelectorAll("[data-profile-group]")) {
   const panelRow = group.querySelector(".profile-wide");
