@@ -410,6 +410,17 @@ details[open] > summary .disclosure-mark::after { transform: rotate(0); }
 .about-copy > p:not(.eyebrow) { margin-top: .9rem; color: var(--soft-white); max-width: 34rem; }
 .about-copy .text-link { margin-top: .75rem; color: var(--gold); }
 
+@media (min-width: 64rem) {
+  .about-layout {
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1.08fr);
+    gap: clamp(2.75rem, 5vw, 4.5rem);
+    max-width: 68rem;
+  }
+
+  .author-photo img { aspect-ratio: auto; }
+  .about-copy h2 { font-size: clamp(3.6rem, 5.2vw, 5.15rem); }
+}
+
 .team { background: #ede8d9; }
 .team-profiles { max-width: 72rem; margin-inline: auto; }
 .team-member { min-width: 0; border: 1px solid transparent; }
