@@ -27,6 +27,7 @@ const books = [
     summary: "The Asters are separated and two of them are behind bars. Getting everyone out alive means trusting each other and using their magic in ways they’ve never tried.",
     kindle: "B0993ZWBKR",
     paperback: "9083086852",
+    prices: ["€1,73", "€13,24"],
   },
   {
     title: ["From Fury", "Reborn"],
@@ -36,6 +37,7 @@ const books = [
     summary: "A Disciple attack in the Amazon rainforest leaves a single known survivor. The Asters head into the jungle to find out what happened, with Darkness on their trail.",
     kindle: "B0B6STK9MG",
     paperback: "9083086879",
+    prices: ["€5,46", "€23,52"],
   },
   {
     title: ["A Crown", "Denied"],
@@ -45,6 +47,7 @@ const books = [
     summary: "Gayle returns to Saluverus as the Asters prepare to face King Kyra again. They need to work together, even as Gayle challenges the traditions that made them who they are.",
     kindle: "B0BSLP4HBP",
     paperback: "9083312704",
+    prices: ["€5,46", "€25,54"],
   },
   {
     title: ["Electric", "Storm"],
@@ -138,9 +141,8 @@ function updateBook() {
   const paperbackLink = purchase.querySelector("[data-paperback]");
   kindleLink.href = amazonEdition(kindle);
   paperbackLink.href = amazonEdition(paperback);
-  purchase.querySelector("[data-kindle-price]").textContent = prices?.[0] ?? "View price";
-  purchase.querySelector("[data-paperback-price]").textContent = prices?.[1] ?? "View price";
-  purchase.querySelector("[data-price-note]").textContent = prices ? "Amazon prices may change." : "Check Amazon for current prices and availability.";
+  purchase.querySelector("[data-kindle-price]").textContent = prices[0];
+  purchase.querySelector("[data-paperback-price]").textContent = prices[1];
   setFlipped(false);
 }
 
