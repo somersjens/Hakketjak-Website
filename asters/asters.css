@@ -592,7 +592,7 @@ details[open] > summary .disclosure-mark::after { transform: rotate(0); }
   .books::before { background: linear-gradient(0deg, #12201c 0%, #111d1a42 42%, #0d1917ce 100%), url("assets/saluverus-small.webp") 60% center / cover no-repeat; }
   .feature { grid-template-columns: 1fr; gap: .5rem; }
   .hero-copy { padding: 0; text-align: center; }
-  .hero-label { justify-content: center; font-size: .73rem; }
+  .hero-label { display: none; }
   .hero-copy h1 { font-size: clamp(3.65rem, 14.5vw, 6.2rem); }
   .book-series { font-size: .76rem; }
   .book-hook { max-width: 23rem; margin: .65rem auto 0; }
@@ -604,8 +604,7 @@ details[open] > summary .disclosure-mark::after { transform: rotate(0); }
   .book-back { padding-inline: .8rem; }
   .back-summary { font-size: .875rem; line-height: 1.36; }
   .purchase { margin-top: .95rem; }
-  .purchase-copy { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: .3rem .6rem; }
-  .purchase-copy > p + p { margin-top: 0; }
+  .purchase-copy > p + p { margin-top: .3rem; }
   .purchase-link { padding-inline: .58rem; }
   .about-layout { grid-template-columns: 1fr; }
   .author-photo { width: min(100%, 25rem); }
