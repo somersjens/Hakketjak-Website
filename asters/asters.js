@@ -257,12 +257,51 @@ for (const control of [coverButton, previous, next, carousel.querySelector("[dat
   control.hidden = false;
 }
 
+const wideProfiles = window.matchMedia("(min-width: 64.0625rem)");
+
+for (const group of document.querySelectorAll("[data-profile-group]")) {
+  const panelRow = group.querySelector(".profile-wide");
+  const cards = [...group.querySelectorAll("details")];
+  let displayedCard;
+
+  function updateProfileLayout() {
+    const wide = wideProfiles.matches;
+    const selected = wide ? cards.find(card => card.open) : undefined;
+    group.toggleAttribute("data-wide", wide);
+    if (selected === displayedCard) return;
+
+    const focused = document.activeElement;
+    if (displayedCard) displayedCard.append(panelRow.firstElementChild);
+    if (selected) panelRow.append(selected.querySelector(".profile-panel"));
+    displayedCard = selected;
+    panelRow.hidden = !selected;
+
+    if (focused instanceof HTMLElement && focused.closest(".profile-panel")?.getClientRects().length) {
+      focused.focus({ preventScroll: true });
+    }
+  }
+
+  for (const card of cards) {
+    card.addEventListener("toggle", () => {
+      if (card.open) {
+        for (const other of cards) {
+          if (other !== card) other.open = false;
+        }
+      }
+      updateProfileLayout();
+    });
+  }
+
+  wideProfiles.addEventListener("change", updateProfileLayout);
+  updateProfileLayout();
+}
+
 function openCharacterProfile(hash) {
   const profile = document.getElementById(hash.slice(1));
   if (profile?.matches("details.character")) profile.open = true;
 }
 
-document.querySelector(".team-grid").addEventListener("click", event => {
+document.querySelector("#dream-team").addEventListener("click", event => {
   const profileLink = event.target.closest('a[href^="#aster-"]');
   if (profileLink && !event.metaKey && !event.ctrlKey && !event.shiftKey && !event.altKey) {
     openCharacterProfile(profileLink.hash);

@@ -12,9 +12,9 @@
   <link rel="canonical" href="https://www.hakketjak.com/asters/">
   <link rel="icon" href="assets/aster.png" type="image/png">
   <link rel="preload" href="assets/instrument-serif.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="asters.css?v=20261205-profiles">
+  <link rel="stylesheet" href="asters.css?v=20261205-wide-panels">
   <title>The Asters · Frances Ellen</title>
-  <script src="asters.js?v=20261205-profiles" type="module"></script>
+  <script src="asters.js?v=20261205-wide-panels" type="module"></script>
 </head>
 <body>
   <a class="skip-link" href="#books">Skip to books</a>
@@ -102,88 +102,126 @@
           <h2>Meet the <em>Asters.</em></h2>
           <p>Five continents, five kinds of magic. Trained together on the hidden island of Saluverus, the Asters are a family bound by the world they protect.</p>
         </header>
-        <ul class="character-grid">
-          <li>
-            <details class="character sky" id="aster-sky" name="aster-profiles">
-              <summary>
-                <span class="character-art"><img src="assets/sky.webp" alt="" width="361" height="466" loading="lazy"></span>
-                <span class="character-copy">
-                  <span class="character-location">Oceania, Australia</span>
-                  <span class="character-name">Sky Mayne</span>
-                </span>
-                <span class="disclosure-mark" aria-hidden="true"></span>
-              </summary>
-              <div class="character-panel">
-                <p class="character-power">Aster of Speed and Flight</p>
-                <p>Quick with a smile and quicker to act, Sky loves showing off what he can do. On a mission, he’ll do whatever it takes to bring the others home. His habit of trusting his instincts can get him into trouble before he’s had time to think.</p>
-              </div>
-            </details>
-          </li>
-          <li>
-            <details class="character nathan" id="aster-nathan" name="aster-profiles">
-              <summary>
-                <span class="character-art"><img src="assets/nathan.webp" alt="" width="343" height="480" loading="lazy"></span>
-                <span class="character-copy">
-                  <span class="character-location">North America, USA</span>
-                  <span class="character-name">Nathan Radbourne</span>
-                </span>
-                <span class="disclosure-mark" aria-hidden="true"></span>
-              </summary>
-              <div class="character-panel">
-                <p class="character-power">Aster of Flora</p>
-                <p>Nathan catches details everyone else misses, and his friends know to listen when he speaks up. He understands his fellow Asters better than they realise. On a mission, that quiet attentiveness turns into single-minded focus.</p>
-              </div>
-            </details>
-          </li>
-          <li>
-            <details class="character matu" id="aster-matu" name="aster-profiles">
-              <summary>
-                <span class="character-art"><img src="assets/matu.webp" alt="" width="380" height="440" loading="lazy"></span>
-                <span class="character-copy">
-                  <span class="character-location">Africa, Kenya</span>
-                  <span class="character-name">Matu Madaki</span>
-                </span>
-                <span class="disclosure-mark" aria-hidden="true"></span>
-              </summary>
-              <div class="character-panel">
-                <p class="character-power">Aster of Strength</p>
-                <p>As the eldest, Matu feels responsible for all five. He’ll make sure everyone else is safe before he leaves a fight. Sky and Lian can test his patience, though he’s happy to join in when the team is off duty.</p>
-              </div>
-            </details>
-          </li>
-          <li>
-            <details class="character sophie" id="aster-sophie" name="aster-profiles">
-              <summary>
-                <span class="character-art"><img src="assets/sophie.webp" alt="" width="308" height="480" loading="lazy"></span>
-                <span class="character-copy">
-                  <span class="character-location">Europe, England</span>
-                  <span class="character-name">Sophie Griffiths</span>
-                </span>
-                <span class="disclosure-mark" aria-hidden="true"></span>
-              </summary>
-              <div class="character-panel">
-                <p class="character-power">Aster of Health and Knowledge</p>
-                <p>Sophie usually has an escape plan before anyone else sees the danger. Her sharp comebacks keep the others on their toes. Back on Saluverus, she’s just as quick to notice when someone needs looking after.</p>
-              </div>
-            </details>
-          </li>
-          <li>
-            <details class="character lian" id="aster-lian" name="aster-profiles">
-              <summary>
-                <span class="character-art"><img src="assets/lian.webp" alt="" width="373" height="480" loading="lazy"></span>
-                <span class="character-copy">
-                  <span class="character-location">Asia, Japan</span>
-                  <span class="character-name">Lian Fai</span>
-                </span>
-                <span class="disclosure-mark" aria-hidden="true"></span>
-              </summary>
-              <div class="character-panel">
-                <p class="character-power">Aster of Analgesia</p>
-                <p>Lian is usually the first to make a joke and the first to follow another Aster into danger. He’ll put himself on the line for his siblings in magic, even if it means disobeying the Small Council.</p>
-              </div>
-            </details>
-          </li>
-        </ul>
+        <div class="profile-group" data-profile-group>
+          <ul class="character-grid">
+            <li>
+              <details class="character sky" id="aster-sky" name="aster-profiles">
+                <summary id="aster-sky-summary" aria-controls="aster-sky-profile">
+                  <span class="character-art"><img src="assets/sky.webp" alt="" width="361" height="466" loading="lazy"></span>
+                  <span class="character-copy">
+                    <span class="character-location">Oceania, Australia</span>
+                    <span class="character-name">Sky Mayne</span>
+                  </span>
+                  <span class="disclosure-mark" aria-hidden="true"></span>
+                </summary>
+                <div class="profile-panel character-panel sky" id="aster-sky-profile" role="region" aria-labelledby="aster-sky-summary">
+                  <div class="character-panel-intro">
+                    <p class="profile-heading">Sky Mayne</p>
+                    <p class="character-power">Aster of Speed and Flight</p>
+                    <p class="character-traits">Charming · Confident · Reckless</p>
+                  </div>
+                  <div class="character-description">
+                    <p>Sky enjoys his reputation as the finest Aster of his generation. He charms, flirts and shows off for any audience.</p>
+                    <p>Only his teammates glimpse the kindness beneath the swagger. He’ll risk himself to protect them, though his instincts often lead him into trouble.</p>
+                  </div>
+                </div>
+              </details>
+            </li>
+            <li>
+              <details class="character nathan" id="aster-nathan" name="aster-profiles">
+                <summary id="aster-nathan-summary" aria-controls="aster-nathan-profile">
+                  <span class="character-art"><img src="assets/nathan.webp" alt="" width="343" height="480" loading="lazy"></span>
+                  <span class="character-copy">
+                    <span class="character-location">North America, USA</span>
+                    <span class="character-name">Nathan Radbourne</span>
+                  </span>
+                  <span class="disclosure-mark" aria-hidden="true"></span>
+                </summary>
+                <div class="profile-panel character-panel nathan" id="aster-nathan-profile" role="region" aria-labelledby="aster-nathan-summary">
+                  <div class="character-panel-intro">
+                    <p class="profile-heading">Nathan Radbourne</p>
+                    <p class="character-power">Aster of Flora</p>
+                    <p class="character-traits">Quiet · Focused · Respectful</p>
+                  </div>
+                  <div class="character-description">
+                    <p>Nathan listens closely, notices what others miss and understands his teammates with quiet compassion. When he does speak up, they pay attention.</p>
+                    <p>That warmth gives way to total focus on a mission, when he can become the most dangerous of the five.</p>
+                  </div>
+                </div>
+              </details>
+            </li>
+            <li>
+              <details class="character matu" id="aster-matu" name="aster-profiles">
+                <summary id="aster-matu-summary" aria-controls="aster-matu-profile">
+                  <span class="character-art"><img src="assets/matu.webp" alt="" width="380" height="440" loading="lazy"></span>
+                  <span class="character-copy">
+                    <span class="character-location">Africa, Kenya</span>
+                    <span class="character-name">Matu Madaki</span>
+                  </span>
+                  <span class="disclosure-mark" aria-hidden="true"></span>
+                </summary>
+                <div class="profile-panel character-panel matu" id="aster-matu-profile" role="region" aria-labelledby="aster-matu-summary">
+                  <div class="character-panel-intro">
+                    <p class="profile-heading">Matu Madaki</p>
+                    <p class="character-power">Aster of Strength</p>
+                    <p class="character-traits">Determined · Dutiful · Protective</p>
+                  </div>
+                  <div class="character-description">
+                    <p>The eldest Aster, Matu looks after the others like a big brother. He makes sure they’re safe before leaving a fight.</p>
+                    <p>He’s caring and serious, and Sky and Lian test his patience. He joins their fun when the Small Council takes them off duty.</p>
+                  </div>
+                </div>
+              </details>
+            </li>
+            <li>
+              <details class="character sophie" id="aster-sophie" name="aster-profiles">
+                <summary id="aster-sophie-summary" aria-controls="aster-sophie-profile">
+                  <span class="character-art"><img src="assets/sophie.webp" alt="" width="308" height="480" loading="lazy"></span>
+                  <span class="character-copy">
+                    <span class="character-location">Europe, England</span>
+                    <span class="character-name">Sophie Griffiths</span>
+                  </span>
+                  <span class="disclosure-mark" aria-hidden="true"></span>
+                </summary>
+                <div class="profile-panel character-panel sophie" id="aster-sophie-profile" role="region" aria-labelledby="aster-sophie-summary">
+                  <div class="character-panel-intro">
+                    <p class="profile-heading">Sophie Griffiths</p>
+                    <p class="character-power">Aster of Health and Knowledge</p>
+                    <p class="character-traits">Witty · Bright · Empathetic</p>
+                  </div>
+                  <div class="character-description">
+                    <p>The only girl among the Asters, Sophie holds her own. She spots attacks early and devises escape plans the boys would never imagine.</p>
+                    <p>On Saluverus, she looks after the people around her and keeps her teammates in check with sharp, sarcastic comebacks.</p>
+                  </div>
+                </div>
+              </details>
+            </li>
+            <li>
+              <details class="character lian" id="aster-lian" name="aster-profiles">
+                <summary id="aster-lian-summary" aria-controls="aster-lian-profile">
+                  <span class="character-art"><img src="assets/lian.webp" alt="" width="373" height="480" loading="lazy"></span>
+                  <span class="character-copy">
+                    <span class="character-location">Asia, Japan</span>
+                    <span class="character-name">Lian Fai</span>
+                  </span>
+                  <span class="disclosure-mark" aria-hidden="true"></span>
+                </summary>
+                <div class="profile-panel character-panel lian" id="aster-lian-profile" role="region" aria-labelledby="aster-lian-summary">
+                  <div class="character-panel-intro">
+                    <p class="profile-heading">Lian Fai</p>
+                    <p class="character-power">Aster of Analgesia</p>
+                    <p class="character-traits">Loyal · Playful · Brave</p>
+                  </div>
+                  <div class="character-description">
+                    <p>Lian would follow any Aster into danger, even against the Small Council’s orders. He’d give his life for the team, the only people who command that loyalty.</p>
+                    <p>Off duty, he loves a joke and a good evening out.</p>
+                  </div>
+                </div>
+              </details>
+            </li>
+          </ul>
+          <div class="profile-wide" hidden></div>
+        </div>
       </div>
     </section>
 
@@ -209,103 +247,143 @@
           <h2>My <em>dream team.</em></h2>
           <p>These are the people I turn to for story development, a second opinion and help with the edits.</p>
         </header>
-        <ul class="team-grid">
-          <li>
-            <details class="team-member" name="dream-team-profiles">
-              <summary>
-                <img src="assets/carlota.webp" alt="" width="250" height="218" loading="lazy">
-                <span class="team-identity">
-                  <span class="team-name">Carlota</span>
-                  <span class="team-favourite">Favourite Aster · Lian</span>
-                </span>
-                <span class="disclosure-mark" aria-hidden="true"></span>
-              </summary>
-              <div class="team-panel">
-                <p>She loves that Lian will stand with the people he cares about, and knows when to set the jokes aside. <a href="#aster-lian">Meet Lian</a></p>
-                <figure class="team-quote">
-                  <blockquote>“One minor lapse…”</blockquote>
-                  <figcaption><cite>A Threat to Remain</cite></figcaption>
-                </figure>
-              </div>
-            </details>
-          </li>
-          <li>
-            <details class="team-member" name="dream-team-profiles">
-              <summary>
-                <img src="assets/timothy.webp" alt="" width="250" height="182" loading="lazy">
-                <span class="team-identity">
-                  <span class="team-name">Timothy</span>
-                  <span class="team-favourite">Favourite Aster · Lian</span>
-                </span>
-                <span class="disclosure-mark" aria-hidden="true"></span>
-              </summary>
-              <div class="team-panel">
-                <p>Timothy admires how much Lian gives to the other Asters, even when it comes at a cost to himself. <a href="#aster-lian">Meet Lian</a></p>
-                <figure class="team-quote">
-                  <blockquote>“The five of them against the world.”</blockquote>
-                  <figcaption><cite>A Threat to Remain</cite></figcaption>
-                </figure>
-              </div>
-            </details>
-          </li>
-          <li>
-            <details class="team-member" name="dream-team-profiles">
-              <summary>
-                <img src="assets/peggy.webp" alt="" width="250" height="166" loading="lazy">
-                <span class="team-identity">
-                  <span class="team-name">Peggy</span>
-                  <span class="team-favourite">Favourite Aster · Sophie</span>
-                </span>
-                <span class="disclosure-mark" aria-hidden="true"></span>
-              </summary>
-              <div class="team-panel">
-                <p>Peggy likes Sophie’s sarcasm, her sense of perspective and the fight in her. It helps that she’s also the one who saves everyone. <a href="#aster-sophie">Meet Sophie</a></p>
-                <figure class="team-quote">
-                  <blockquote>“…you did pretty well.”</blockquote>
-                  <figcaption><cite>A Threat to Remain</cite></figcaption>
-                </figure>
-              </div>
-            </details>
-          </li>
-          <li>
-            <details class="team-member" name="dream-team-profiles">
-              <summary>
-                <img src="assets/team-aster.webp" alt="" width="250" height="196" loading="lazy">
-                <span class="team-identity">
-                  <span class="team-name">Aster</span>
-                  <span class="team-favourite">Favourite Aster · Sky</span>
-                </span>
-                <span class="disclosure-mark" aria-hidden="true"></span>
-              </summary>
-              <div class="team-panel">
-                <p>Just when Sky seems to have redeemed himself, he finds a way to make a fool of himself again. That’s exactly what Aster likes about him. <a href="#aster-sky">Meet Sky</a></p>
-                <figure class="team-quote">
-                  <blockquote>“I knew it!”</blockquote>
-                  <figcaption><cite>A World to Lose</cite></figcaption>
-                </figure>
-              </div>
-            </details>
-          </li>
-          <li>
-            <details class="team-member" name="dream-team-profiles">
-              <summary>
-                <img src="assets/tina.webp" alt="" width="250" height="170" loading="lazy">
-                <span class="team-identity">
-                  <span class="team-name">Tina</span>
-                  <span class="team-favourite">Favourite Aster · Sophie</span>
-                </span>
-                <span class="disclosure-mark" aria-hidden="true"></span>
-              </summary>
-              <div class="team-panel">
-                <p>Tina’s pick is Sophie for her sheer nerve and fighting spirit. <a href="#aster-sophie">Meet Sophie</a></p>
-                <figure class="team-quote">
-                  <blockquote>“Are you out of your mind?”</blockquote>
-                  <figcaption><cite>A Queen to Come</cite></figcaption>
-                </figure>
-              </div>
-            </details>
-          </li>
-        </ul>
+        <div class="profile-group team-profiles" data-profile-group>
+          <ul class="team-grid">
+            <li>
+              <details class="team-member" name="dream-team-profiles">
+                <summary id="team-carlota-summary" aria-controls="team-carlota-profile">
+                  <img src="assets/carlota.webp" alt="" width="250" height="218" loading="lazy">
+                  <span class="team-identity">
+                    <span class="team-name">Carlota</span>
+                    <span class="team-favourite">Favourite Aster · Lian</span>
+                  </span>
+                  <span class="disclosure-mark" aria-hidden="true"></span>
+                </summary>
+                <div class="profile-panel team-panel" id="team-carlota-profile" role="region" aria-labelledby="team-carlota-summary">
+                  <div class="team-panel-intro">
+                    <p class="profile-heading">Carlota</p>
+                    <p>Lian, because he’s loyal and ready to run into hell with you and knows that it’s not always a good time for a joke and is ready to protect the ones he loves.</p>
+                    <a class="profile-link" href="#aster-lian">Meet Lian</a>
+                  </div>
+                  <figure class="team-quote">
+                    <blockquote>
+                      <p>“One! One minor lapse in judgement and you’re going to hold it against me for the rest of my life.”</p>
+                    </blockquote>
+                    <figcaption><cite>A Threat To Remain</cite></figcaption>
+                  </figure>
+                </div>
+              </details>
+            </li>
+            <li>
+              <details class="team-member" name="dream-team-profiles">
+                <summary id="team-timothy-summary" aria-controls="team-timothy-profile">
+                  <img src="assets/timothy.webp" alt="" width="250" height="182" loading="lazy">
+                  <span class="team-identity">
+                    <span class="team-name">Timothy</span>
+                    <span class="team-favourite">Favourite Aster · Lian</span>
+                  </span>
+                  <span class="disclosure-mark" aria-hidden="true"></span>
+                </summary>
+                <div class="profile-panel team-panel" id="team-timothy-profile" role="region" aria-labelledby="team-timothy-summary">
+                  <div class="team-panel-intro">
+                    <p class="profile-heading">Timothy</p>
+                    <p>Lian, because he gives his all for others, even at his own expense.</p>
+                    <a class="profile-link" href="#aster-lian">Meet Lian</a>
+                  </div>
+                  <figure class="team-quote">
+                    <blockquote>
+                      <p>“Just us,” he said.</p>
+                      <p>Silence again. The wind howled as it tunnelled through the cliffs behind them.</p>
+                      <p>The five of them against the world. It didn’t seem so scary. Matu would go to hell and back for the people on this stone walkway, and he knew they would do the same for him. Whatever they would come to face, and they all knew they would come to face something utterly terrifying and horrid and challenging and deadly eventually, they would face it together.</p>
+                      <p>Just them.</p>
+                    </blockquote>
+                    <figcaption><cite>A Threat To Remain</cite></figcaption>
+                  </figure>
+                </div>
+              </details>
+            </li>
+            <li>
+              <details class="team-member" name="dream-team-profiles">
+                <summary id="team-peggy-summary" aria-controls="team-peggy-profile">
+                  <img src="assets/peggy.webp" alt="" width="250" height="166" loading="lazy">
+                  <span class="team-identity">
+                    <span class="team-name">Peggy</span>
+                    <span class="team-favourite">Favourite Aster · Sophie</span>
+                  </span>
+                  <span class="disclosure-mark" aria-hidden="true"></span>
+                </summary>
+                <div class="profile-panel team-panel" id="team-peggy-profile" role="region" aria-labelledby="team-peggy-summary">
+                  <div class="team-panel-intro">
+                    <p class="profile-heading">Peggy</p>
+                    <p>Sophie, because her sarcasm and sense of perspective and fighting spirit shine through. Plus, she saves everyone.</p>
+                    <a class="profile-link" href="#aster-sophie">Meet Sophie</a>
+                  </div>
+                  <figure class="team-quote">
+                    <blockquote>
+                      <p>Sky huffed. “I still did pretty good.”</p>
+                      <p>Sophie smiled up at her brother. “Yeah, you did pretty well.”</p>
+                    </blockquote>
+                    <figcaption><cite>A Threat To Remain</cite></figcaption>
+                  </figure>
+                </div>
+              </details>
+            </li>
+            <li>
+              <details class="team-member" name="dream-team-profiles">
+                <summary id="team-aster-summary" aria-controls="team-aster-profile">
+                  <img src="assets/team-aster.webp" alt="" width="250" height="196" loading="lazy">
+                  <span class="team-identity">
+                    <span class="team-name">Aster</span>
+                    <span class="team-favourite">Favourite Aster · Sky</span>
+                  </span>
+                  <span class="disclosure-mark" aria-hidden="true"></span>
+                </summary>
+                <div class="profile-panel team-panel" id="team-aster-profile" role="region" aria-labelledby="team-aster-summary">
+                  <div class="team-panel-intro">
+                    <p class="profile-heading">Aster (yes, really)</p>
+                    <p>Sky, because every time he shows a redeeming quality, he still turns out to be an idiot.</p>
+                    <a class="profile-link" href="#aster-sky">Meet Sky</a>
+                  </div>
+                  <figure class="team-quote">
+                    <blockquote>
+                      <p>Lian laughed, clapping his brother on the back. “I knew it! And the world makes sense again.”</p>
+                    </blockquote>
+                    <figcaption><cite>A World To Lose</cite></figcaption>
+                  </figure>
+                </div>
+              </details>
+            </li>
+            <li>
+              <details class="team-member" name="dream-team-profiles">
+                <summary id="team-tina-summary" aria-controls="team-tina-profile">
+                  <img src="assets/tina.webp" alt="" width="250" height="170" loading="lazy">
+                  <span class="team-identity">
+                    <span class="team-name">Tina</span>
+                    <span class="team-favourite">Favourite Aster · Sophie</span>
+                  </span>
+                  <span class="disclosure-mark" aria-hidden="true"></span>
+                </summary>
+                <div class="profile-panel team-panel" id="team-tina-profile" role="region" aria-labelledby="team-tina-summary">
+                  <div class="team-panel-intro">
+                    <p class="profile-heading">Tina</p>
+                    <p>Sophie, because she’s kick ass awesome</p>
+                    <a class="profile-link" href="#aster-sophie">Meet Sophie</a>
+                  </div>
+                  <figure class="team-quote">
+                    <blockquote>
+                      <p>Again and again he replayed his plan in his head. His brothers and sister would understand why he had left. They would understand why he hadn’t told them. He would leave a note. They would know where he was and how to find him if he was gone for longer than two days without sending a signal for his wellbeing.</p>
+                      <p>They would be angry when they found out he had vanished.</p>
+                      <p>“Are you out of your mind?” came a voice from behind him.</p>
+                      <p>Or they would be angry now, Sky thought.</p>
+                    </blockquote>
+                    <figcaption><cite>A Queen To Come</cite></figcaption>
+                  </figure>
+                </div>
+              </details>
+            </li>
+          </ul>
+          <div class="profile-wide" hidden></div>
+        </div>
       </div>
     </section>
 
@@ -335,7 +413,6 @@
               <li><a href="https://booksirens.com/book/C2SEUSF/OM4CT87">From Fury Reborn</a></li>
               <li><a href="https://booksirens.com/book/YOZVO9G/IXEMXVC">A Crown Denied</a></li>
               <li><a href="https://booksirens.com/book/PYO0Z5O/LL8DNRV">Electric Storm</a></li>
-              <li><a href="mailto:admin@francesellenbooks.com?subject=Asters%20review%20copy">Email Frances about a review copy</a></li>
             </ul>
           </details>
         </section>
@@ -355,25 +432,14 @@
   </main>
 
   <footer class="site-footer" id="contact">
-    <div class="shell">
-      <div class="footer-main">
-        <a class="brand" href="#top"><span class="brand-mark" aria-hidden="true">✷</span> <span>Frances Ellen</span></a>
-        <nav class="social-links" aria-label="Social media and email">
-          <a href="https://www.instagram.com/francesellen_/">Instagram</a>
-          <a href="https://www.tiktok.com/@francesellen_">TikTok</a>
-          <a href="https://www.facebook.com/people/The-Asters/100077983103808/">Facebook</a>
-          <a href="mailto:admin@francesellenbooks.com">Email</a>
-        </nav>
-      </div>
-      <div class="footer-bottom">
-        <p>© Wolfkin BV. All rights reserved.</p>
-        <nav aria-label="Explore this site">
-          <a href="#books">Books</a>
-          <a href="#dream-team">Dream team</a>
-          <a href="#designers">Designers</a>
-          <a href="#resources">Resources</a>
-        </nav>
-      </div>
+    <div class="shell footer-layout">
+      <p>© Wolfkin BV. All rights reserved.</p>
+      <nav class="social-links" aria-label="Social media and email">
+        <a href="https://www.instagram.com/francesellen_/">Instagram</a>
+        <a href="https://www.tiktok.com/@francesellen_">TikTok</a>
+        <a href="https://www.facebook.com/people/The-Asters/100077983103808/">Facebook</a>
+        <a href="mailto:admin@francesellenbooks.com">Email</a>
+      </nav>
     </div>
   </footer>
 </body>
