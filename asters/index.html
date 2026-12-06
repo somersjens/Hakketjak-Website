@@ -12,7 +12,7 @@
   <link rel="canonical" href="https://www.hakketjak.com/asters/">
   <link rel="icon" href="assets/aster.png" type="image/png">
   <link rel="preload" href="assets/instrument-serif.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="asters.css?v=20261205-mobile-book-headings">
+  <link rel="stylesheet" href="asters.css?v=20261206-reader-layout">
   <title>The Asters · Frances Ellen</title>
   <script src="asters.js?v=20261205-profile-columns" type="module"></script>
 </head>
@@ -72,7 +72,10 @@
             <div class="book-controls" data-controls hidden>
               <div class="pagination" data-pagination aria-label="Choose a book"></div>
               <span class="book-count" data-count aria-hidden="true">01 / 06</span>
-              <button type="button" class="flip-control" data-flip><span aria-hidden="true">⟳</span> <span data-flip-label>Flip book</span></button>
+              <button type="button" class="flip-control" data-flip aria-controls="book-back">
+                <span class="flip-icon" aria-hidden="true"></span>
+                <span data-flip-label>Flip book</span>
+              </button>
             </div>
           </div>
         </div>
@@ -224,7 +227,7 @@
           <h2>Hi, I’m <em>Frances.</em></h2>
           <p>I write YA fantasy about strange magic, dangerous adventures and the people you’d risk everything for. The idea for the Asters came to me on holiday when I was fifteen. I’ve been building their world ever since.</p>
           <p>I’m Dutch-English and live in Amsterdam. I studied English literature at the University of Amsterdam and novel writing at Middlesex University in London. Outside of writing, I work with assistance dogs.</p>
-          <a class="text-link" href="#newsletter">Get my author updates <span aria-hidden="true">✧</span></a>
+          <a class="text-link author-updates" href="#newsletter"><span>Get my author updates</span> <span aria-hidden="true">✧</span></a>
         </div>
       </div>
     </section>
@@ -377,34 +380,34 @@
     </section>
 
     <div class="reader-area">
-      <div class="shell">
-        <section class="newsletter" id="newsletter">
-          <div class="newsletter-copy">
-            <p class="eyebrow section-label"><span aria-hidden="true">✦</span> Frances Ellen’s newsletter</p>
-            <h2>News from <em>Saluverus.</em></h2>
-            <p>I share book and character reveals, bonus content and news from my writing desk.</p>
-          </div>
-          <div class="newsletter-action">
+      <div class="shell reader-frame">
+        <div class="reader-primary">
+          <section class="reader-section" id="newsletter">
+            <div class="reader-copy">
+              <p class="eyebrow">Newsletter</p>
+              <h2>News from <em>Saluverus.</em></h2>
+              <p>I share book and character reveals, bonus content and news from my writing desk.</p>
+            </div>
             <a class="solid-link" href="mailto:admin@francesellenbooks.com?subject=Asters%20newsletter&amp;body=Hi%20Frances%2C%0D%0A%0D%0AI%E2%80%99d%20like%20to%20receive%20your%20Asters%20newsletter.%0D%0A%0D%0AThank%20you%21">Ask to join by email</a>
-          </div>
-        </section>
+          </section>
 
-        <section class="review" id="review-copies">
-          <div>
-            <p class="eyebrow section-label"><span aria-hidden="true">✦</span> For book reviewers</p>
-            <h2>Request a <em>review copy.</em></h2>
-            <p>Review YA fantasy? Find the digital editions Frances has made available for reviewers on BookSirens.</p>
-          </div>
-          <details class="review-options">
-            <summary>Choose a review copy</summary>
-            <ul>
-              <li><a href="https://booksirens.com/book/DCXV1UD/TJAK9C4">The Complete Asters Prequel Trilogy</a></li>
-              <li><a href="https://booksirens.com/book/C2SEUSF/OM4CT87">From Fury Reborn</a></li>
-              <li><a href="https://booksirens.com/book/YOZVO9G/IXEMXVC">A Crown Denied</a></li>
-              <li><a href="https://booksirens.com/book/PYO0Z5O/LL8DNRV">Electric Storm</a></li>
-            </ul>
-          </details>
-        </section>
+          <section class="reader-section" id="review-copies">
+            <div class="reader-copy">
+              <p class="eyebrow">For book reviewers</p>
+              <h2>Request a <em>review copy.</em></h2>
+              <p>Review YA fantasy? Choose a digital review copy on BookSirens.</p>
+            </div>
+            <details class="review-options">
+              <summary>Choose a review copy <span class="disclosure-mark" aria-hidden="true"></span></summary>
+              <ul>
+                <li><a href="https://booksirens.com/book/DCXV1UD/TJAK9C4">The Complete Asters Prequel Trilogy</a></li>
+                <li><a href="https://booksirens.com/book/C2SEUSF/OM4CT87">From Fury Reborn</a></li>
+                <li><a href="https://booksirens.com/book/YOZVO9G/IXEMXVC">A Crown Denied</a></li>
+                <li><a href="https://booksirens.com/book/PYO0Z5O/LL8DNRV">Electric Storm</a></li>
+              </ul>
+            </details>
+          </section>
+        </div>
 
         <div class="credits">
           <section id="designers">
