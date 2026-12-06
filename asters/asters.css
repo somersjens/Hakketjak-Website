@@ -581,6 +581,42 @@ details[open] > summary .disclosure-mark::after { transform: rotate(0); }
 .review-options a { display: block; min-height: 2.75rem; padding-block: .52rem; text-underline-offset: .23em; }
 .reader-details a:hover { color: #775520; }
 
+.review-trigger {
+  min-height: 2.75rem;
+  margin-top: .75rem;
+  padding: .45rem .85rem;
+  border: 1px solid #6c8374;
+  border-radius: .3rem;
+  background: #e7ede3;
+  color: #254436;
+  font-weight: 700;
+}
+.review-trigger:hover, .review-dialog-close:hover { background: #dce8dc; }
+.review-dialog {
+  position: fixed;
+  inset: 0;
+  width: min(28rem, calc(100% - 2rem));
+  height: fit-content;
+  max-height: calc(100% - 2rem);
+  max-height: calc(100dvh - 2rem);
+  margin: auto;
+  padding: clamp(1.15rem, 4vw, 2rem);
+  border: 1px solid #aeb9a7;
+  border-radius: .55rem;
+  background: #f8f3e8;
+  color: var(--ink);
+  overflow: auto;
+  overscroll-behavior: contain;
+}
+.review-dialog:not([open]) { display: none; }
+.review-dialog::backdrop { background: #101b1890; }
+.review-dialog-header { display: flex; justify-content: space-between; align-items: start; gap: .75rem; }
+.review-dialog h2 { margin: 0; font-size: clamp(2rem, 5vw, 2.65rem); }
+.review-dialog-close { min-height: 2.75rem; padding: .3rem .6rem; border: 0; border-radius: .3rem; background: transparent; color: #254436; font-weight: 700; }
+.review-dialog ul { margin-top: 1rem; }
+.review-dialog li { border-top: 1px solid var(--line); }
+.review-dialog a { display: block; min-height: 2.75rem; padding-block: .65rem; color: #254436; text-underline-offset: .22em; }
+
 .site-footer { padding-block: .78rem; border-top: 1px solid #eccd9135; }
 .footer-layout { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: .15rem 2rem; }
 .footer-layout > p { color: var(--soft-white); font-size: .86rem; }
@@ -625,6 +661,14 @@ details[open] > summary .disclosure-mark::after { transform: rotate(0); }
 }
 
 @media (max-width: 37rem) {
+  .review-dialog {
+    inset: auto 0 0;
+    width: 100%;
+    max-width: none;
+    margin: 0;
+    padding-bottom: calc(1.25rem + env(safe-area-inset-bottom, 0px));
+    border-radius: .65rem .65rem 0 0;
+  }
   .header-layout { min-height: auto; }
   .brand { font-size: 1.8rem; }
   .header-newsletter { font-size: .82rem; padding: .44rem .75rem; }

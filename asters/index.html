@@ -12,9 +12,9 @@
   <link rel="canonical" href="https://www.hakketjak.com/asters/">
   <link rel="icon" href="assets/aster.png" type="image/png">
   <link rel="preload" href="assets/instrument-serif.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="asters.css?v=20261206-newsletter-banner">
+  <link rel="stylesheet" href="asters.css?v=20261206-review-dialog">
   <title>The Asters · Frances Ellen</title>
-  <script src="asters.js?v=20261205-profile-columns" type="module"></script>
+  <script src="asters.js?v=20261206-review-dialog" type="module"></script>
 </head>
 <body>
   <a class="skip-link" href="#books">Skip to books</a>
@@ -395,6 +395,7 @@
           <section id="review-copies">
             <h2>Review copies</h2>
             <p>Find digital copies of the Asters books for reviewers on BookSirens.</p>
+            <button type="button" class="review-trigger" aria-haspopup="dialog" aria-controls="review-title-dialog" hidden>Choose a title</button>
             <details class="review-options">
               <summary>Choose a title <span class="disclosure-mark" aria-hidden="true"></span></summary>
               <ul>
@@ -404,6 +405,14 @@
                 <li><a href="https://booksirens.com/book/PYO0Z5O/LL8DNRV">Electric Storm</a></li>
               </ul>
             </details>
+            <dialog class="review-dialog" id="review-title-dialog" aria-labelledby="review-dialog-heading" hidden>
+              <header class="review-dialog-header">
+                <h2 id="review-dialog-heading">Choose a review copy</h2>
+                <form method="dialog">
+                  <button type="submit" class="review-dialog-close" autofocus>Close</button>
+                </form>
+              </header>
+            </dialog>
           </section>
           <section id="designers">
             <h2>Cover designers</h2>

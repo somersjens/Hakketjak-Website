@@ -312,6 +312,27 @@ document.querySelector("#dream-team").addEventListener("click", event => {
 window.addEventListener("hashchange", () => openCharacterProfile(window.location.hash));
 openCharacterProfile(window.location.hash);
 
+const reviewDialog = document.querySelector("#review-title-dialog");
+if (typeof reviewDialog?.showModal === "function") {
+  const reviewTrigger = document.querySelector(".review-trigger");
+  const reviewOptions = document.querySelector(".review-options");
+
+  reviewDialog.append(reviewOptions.querySelector("ul"));
+  reviewOptions.hidden = true;
+  reviewDialog.hidden = false;
+  reviewTrigger.hidden = false;
+
+  reviewTrigger.addEventListener("click", () => reviewDialog.showModal());
+  reviewDialog.addEventListener("click", event => {
+    if (event.target !== reviewDialog) return;
+
+    const { left, right, top, bottom } = reviewDialog.getBoundingClientRect();
+    if (event.clientX < left || event.clientX > right || event.clientY < top || event.clientY > bottom) {
+      reviewDialog.close();
+    }
+  });
+}
+
 // Keep the opening cover high priority, then warm the cache for the other selections.
 window.addEventListener("load", () => {
   for (const entry of books.slice(1)) {
