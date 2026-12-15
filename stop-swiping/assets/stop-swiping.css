@@ -2,7 +2,7 @@
    own night colours: near-black indigo, and the light's cyan → blue → violet. */
 
 body.tone-swipe {
-  --primary: 143 166 255;
+  --primary: 255 255 255;  /* links and the top bar in plain white */
   --background: 2 3 9;
   --ink: 255 255 255;
   --muted: 178 184 206;
@@ -99,24 +99,22 @@ body.tone-swipe {
   border-bottom-color: rgb(var(--primary) / 0.4);
 }
 .tone-swipe .footer { color: rgb(var(--muted)); }
-.tone-swipe .footer a, .tone-swipe .select-sizer .name, .light-text {
+.light-text {
   background: var(--light);
   -webkit-background-clip: text;
   background-clip: text;
   color: transparent;
   -webkit-text-fill-color: transparent;
 }
-.tone-swipe .footer a { border-bottom: 0; }
-.tone-swipe .footer a:hover { filter: brightness(1.25); }
+.tone-swipe .footer a { color: #fff; border-bottom: 0; }
+.tone-swipe .footer a:hover { opacity: 0.8; }
 /* site.js keeps the sizer on the chosen option: show it, and let the select
    on top of it stay clickable but invisible. */
 .tone-swipe .language-select-wrap .select-sizer { visibility: visible; }
 .tone-swipe .language-control select { color: transparent; -webkit-text-fill-color: transparent; }
 .tone-swipe .language-control select option { -webkit-text-fill-color: #fff; }
-.tone-swipe .language-select-wrap::after { border-color: #6f63ff; }
-/* chrome.js puts the name in its own span: the gradient stays off the
-   flag emoji, whose transparent corners would show it. */
-.tone-swipe .select-sizer { color: rgb(var(--primary)); }
+.tone-swipe .language-select-wrap::after { border-color: #fff; }
+.tone-swipe .select-sizer { color: #fff; }
 .tone-swipe .select-sizer .flag { margin-right: 0.3em; }
 /* The bar stays above the light below it. */
 .tone-swipe .language-shell { position: relative; z-index: 10; }
@@ -188,14 +186,28 @@ video.light { display: block; width: 100%; height: 100%; mix-blend-mode: screen;
 .way-copy h3 { margin: 0 0 6px; color: #fff; font-size: clamp(1.25rem, 1.1rem + 0.6vw, 1.5rem); letter-spacing: -0.03em; line-height: 1.15; }
 .way-copy p { margin: 0 auto; max-width: 34ch; color: rgb(var(--muted)); font-size: var(--fs-body); line-height: 1.5; }
 .tone-swipe .video-note { margin: 26px 0 0; text-align: center; color: rgb(var(--muted) / 0.75); font-size: 0.88rem; }
-/* Under each demo, as in the app: the main button, and pausing below it. */
-.demo-controls { display: grid; justify-items: center; gap: 4px; margin-top: -4px; }
-.demo-controls .btn { min-width: 236px; font-family: inherit; cursor: pointer; }
-.demo-pause {
-  appearance: none; border: 0; background: none; cursor: pointer; padding: 8px 12px;
-  color: rgba(255, 255, 255, 0.82); font: inherit; font-size: 0.95rem; font-weight: 650;
+/* Each demo phone: the recording, then the app's own buttons under it. */
+.demo-screen { display: flex; flex-direction: column; }
+.demo-view { position: relative; flex: 0 0 auto; aspect-ratio: 402 / 636; }
+.demo-view > video { display: block; width: 100%; height: 100%; object-fit: cover; background: #000208; }
+.demo-controls {
+  flex: 1 1 auto; display: grid; align-content: start; gap: calc(2 * var(--pt));
+  padding: calc(8 * var(--pt)) calc(22 * var(--pt)) 0;
 }
-.demo-pause:hover { color: #fff; }
+.demo-restart {
+  appearance: none; cursor: pointer;
+  height: calc(56 * var(--pt)); border-radius: calc(22 * var(--pt));
+  border: calc(2 * var(--pt)) solid transparent;
+  background: linear-gradient(var(--core), var(--core)) padding-box, var(--light) border-box;
+  color: #fff; font: inherit; font-size: calc(19 * var(--pt)); font-weight: 650;
+  box-shadow: 0 0 calc(18 * var(--pt)) rgba(41, 82, 255, 0.55), 0 0 calc(5 * var(--pt)) rgba(51, 207, 255, 0.35);
+}
+.demo-restart:active { transform: scale(0.985); }
+.demo-pause {
+  appearance: none; border: 0; background: none; cursor: pointer; padding: calc(10 * var(--pt));
+  color: rgba(255, 255, 255, 0.86); font: inherit; font-size: calc(17 * var(--pt));
+}
+.demo-pause:disabled { opacity: 0.35; cursor: default; }
 .demo-pause .when-paused, .demo-pause[aria-pressed="true"] .when-playing { display: none; }
 .demo-pause[aria-pressed="true"] .when-paused { display: inline; }
 
@@ -206,13 +218,7 @@ video.light { display: block; width: 100%; height: 100%; mix-blend-mode: screen;
   position: absolute; appearance: none; padding: 0; cursor: pointer; border-radius: 999px;
   border: 0; background: transparent;
 }
-.hotspot::after {
-  content: ""; position: absolute; inset: 0; border-radius: inherit;
-  border: 1.5px solid rgba(51, 207, 255, 0.75); box-shadow: 0 0 16px rgba(41, 110, 255, 0.55);
-  opacity: 0; animation: hotspotHint 2.4s ease-out 0.4s 2;
-}
-.hotspot:hover::after, .hotspot:focus-visible::after { opacity: 1; animation: none; }
-@keyframes hotspotHint { 0%, 100% { opacity: 0; } 35% { opacity: 1; } }
+.hotspot:focus { outline: none; }
 .detail {
   position: absolute; z-index: 5; inset: 0; display: flex; align-items: flex-end;
   background: rgba(0, 1, 6, 0.55); animation: detailFade 0.25s ease-out;
@@ -261,7 +267,7 @@ video.light { display: block; width: 100%; height: 100%; mix-blend-mode: screen;
   --pt: calc(100cqw / 402);
   position: relative;
   width: clamp(268px, 29vw, 330px);
-  aspect-ratio: 402 / 636;
+  aspect-ratio: 402 / 754;
   padding: 11px;
   border-radius: 46px;
   background: linear-gradient(150deg, #2a2f42, #0b0d16 40%, #1b1f2e 75%, #34394d);
@@ -278,17 +284,10 @@ video.light { display: block; width: 100%; height: 100%; mix-blend-mode: screen;
 .screen > video { display: block; width: 100%; height: 100%; object-fit: cover; background: #000208; }
 
 /* The questionnaire inside the phone, in app points (--pt). */
-.q-light {
-  position: absolute; top: calc(-2 * var(--pt)); left: calc(50% - 75 * var(--pt));
-  width: calc(150 * var(--pt)); aspect-ratio: 1; pointer-events: none;
-}
-/* No opacity, transform or z-index on the wrapper: each would make it a
-   group of its own, drawing the video's black instead of blending it away. */
-.q-light video { opacity: 0.75; }
 .q-app { position: absolute; z-index: 1; inset: 0; display: flex; flex-direction: column; color: #fff; }
 .q-scroll {
   position: relative; flex: 1 1 auto; overflow-y: auto; overscroll-behavior: contain;
-  padding: calc(124 * var(--pt)) calc(22 * var(--pt)) calc(12 * var(--pt));
+  padding: calc(30 * var(--pt)) calc(22 * var(--pt)) calc(12 * var(--pt));
   scrollbar-width: none;
 }
 .q-scroll::-webkit-scrollbar { display: none; }
@@ -410,9 +409,12 @@ video.light { display: block; width: 100%; height: 100%; mix-blend-mode: screen;
 
 /* What makes Stop Swiping different */
 .pillars { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 14px; }
-.pillar h3 { margin: 0 0 6px; color: #fff; font-size: var(--fs-card-title); letter-spacing: -0.02em; line-height: 1.2; }
+.pillar h3 {
+  margin: 0 0 6px; color: #fff; font-size: var(--fs-card-title); letter-spacing: -0.02em; line-height: 1.2;
+}
 .pillar p { margin: 0; line-height: 1.5; }
-.pillar svg { width: 32px; height: 32px; margin-bottom: 12px; }
+.pillar h3 .nowrap { white-space: nowrap; }
+.pillar h3 svg { display: inline-block; width: 1.2em; height: 1.2em; margin-left: 0.4em; vertical-align: -0.22em; }
 
 @media (max-width: 980px) {
   .pillars { grid-template-columns: repeat(2, minmax(0, 1fr)); }

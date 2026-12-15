@@ -315,13 +315,20 @@
     var pause = way && way.querySelector(".demo-pause");
     var restart = way && way.querySelector(".demo-restart");
     if (!pause || !restart) return;
-    function show() { pause.setAttribute("aria-pressed", String(!!userPaused.get(video))); }
+    function show() {
+      pause.setAttribute("aria-pressed", String(!!userPaused.get(video)));
+      // The manual demo rests on its last result: nothing to pause then.
+      pause.disabled = video.ended;
+    }
     show();
+    video.addEventListener("ended", show);
+    video.addEventListener("play", show);
     pause.addEventListener("click", function () {
       var paused = !userPaused.get(video);
       userPaused.set(video, paused);
       show();
       if (paused) { video.pause(); return; }
+      if (video.ended) return;
       if (closers.get(video)) closers.get(video)(false);
       play(video);
     });
@@ -362,35 +369,33 @@
         spot.style.top = "calc(" + (r[1] - r[3] / 2 - CROP_TOP) + " * var(--pt))";
         spot.style.width = "calc(" + r[2] + " * var(--pt))";
         spot.style.height = "calc(" + r[3] + " * var(--pt))";
-        spot.style.borderRadius = spot.getAttribute("data-detail") === "card" ? "50%" : "calc(28 * var(--pt))";
       });
     };
     var update = function () {
-      var time = manual.currentTime, found = null;
-      moments().forEach(function (span, i) {
+      var time = manual.currentTime, found = null, spans = moments();
+      spans.forEach(function (span, i) {
         // The result settles for a moment before it can be opened.
         if (time >= span[0] + 0.5 && time <= span[1]) found = i === 0 ? "nomatch" : "match";
       });
+      // At the end the last result stays on screen.
+      if (manual.ended && spans.length) found = spans.length === 1 ? "nomatch" : "match";
       if (!detail.hidden || found === result) return;
       result = found;
       spots.hidden = !found;
       if (found) {
         place(found);
-        // Replay the hint each time the result appears.
-        Array.prototype.forEach.call(spots.querySelectorAll(".hotspot"), function (spot) {
-          spot.style.animation = "none"; void spot.offsetWidth; spot.style.animation = "";
-        });
       }
     };
     manual.addEventListener("timeupdate", update);
     manual.addEventListener("seeked", update);
+    manual.addEventListener("ended", update);
 
     var close = function (resume) {
       if (detail.hidden) return;
       detail.hidden = true;
       image.removeAttribute("src");
       held.set(manual, false);
-      if (resume !== false && visible.get(manual) && !userPaused.get(manual)) play(manual);
+      if (resume !== false && visible.get(manual) && !userPaused.get(manual) && !manual.ended) play(manual);
       if (resume !== false && lastSpot) lastSpot.focus();
     };
     closers.set(manual, close);
@@ -418,7 +423,7 @@
       entries.forEach(function (entry) {
         var video = entry.target;
         visible.set(video, entry.isIntersecting);
-        if (entry.isIntersecting && !userPaused.get(video) && !held.get(video)) play(video);
+        if (entry.isIntersecting && !userPaused.get(video) && !held.get(video) && !video.ended) play(video);
         else if (!entry.isIntersecting && !video.paused) video.pause();
       });
     }, { threshold: 0.35 });
