@@ -4,7 +4,6 @@
   "use strict";
   var DATA = window.STOP_SWIPING_QUESTIONS;
   var LANGS = ["nl", "en", "de", "fr"];
-  var HEART = "/stop-swiping/assets/heart.png";
   var reduceMotion = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 
   function lang() {
@@ -94,8 +93,8 @@
       row.setAttribute("aria-checked", checked ? "true" : "false");
       var tick = el("span", "tick");
       tick.innerHTML = '<svg viewBox="0 0 12 12" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m2.5 6.3 2.3 2.2 4.7-5"/></svg>';
-      row.appendChild(tick);
       row.appendChild(el("span", "label", label));
+      row.appendChild(tick);
       row.addEventListener("click", onPick);
       return row;
     };
@@ -195,10 +194,6 @@
       var oldScroll = app.querySelector(".q-scroll");
       scrollTop = direction === 0 && oldScroll ? oldScroll.scrollTop : 0;
       app.textContent = "";
-      var glow = el("img", "q-glow");
-      glow.src = HEART;
-      glow.alt = "";
-      app.appendChild(glow);
       var scroll = el("div", "q-scroll");
       var step = el("div", direction === 0 || reduceMotion ? "" : "q-step" + (direction < 0 ? " back" : ""));
       var head = el("div", "q-head");
@@ -274,6 +269,15 @@
     new MutationObserver(function () { render(0); })
       .observe(document.documentElement, { attributes: true, attributeFilter: ["lang"] });
   }
+
+  // ------------------------------------------------------------ welcome light
+
+  // The looping light stays still for visitors who ask for less motion.
+  Array.prototype.forEach.call(document.querySelectorAll("video.light"), function (light) {
+    if (reduceMotion) { light.removeAttribute("autoplay"); light.pause(); return; }
+    var attempt = light.play();
+    if (attempt && attempt.catch) attempt.catch(function () {});
+  });
 
   // ------------------------------------------------------------ demo videos
 
