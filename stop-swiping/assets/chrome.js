@@ -4,19 +4,26 @@
   var reduce = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 
   // The chosen app and language run in the light's colours (CSS on the
-  // sizer site.js fills in); the flag emoji keeps its own colours.
+  // name span); the flag emoji stays outside it, so it keeps its own colours
+  // and the gradient never shows in its transparent corners.
   var control = document.querySelector(".language-control");
   var keepFlags = function () {
     Array.prototype.forEach.call(document.querySelectorAll(".select-sizer"), function (sizer) {
-      if (sizer.querySelector(".flag")) return;
-      var match = sizer.textContent.match(/^(\S+)\s+(.+)$/);
-      if (!match || /[0-9A-Za-z\u00C0-\u024F]/.test(match[1])) return;
+      if (sizer.querySelector(".name")) return;
+      var text = sizer.textContent;
+      var match = text.match(/^(\S+)\s+(.+)$/);
+      var hasFlag = match && !/[0-9A-Za-z\u00C0-\u024F]/.test(match[1]);
       sizer.textContent = "";
-      var flag = document.createElement("span");
-      flag.className = "flag";
-      flag.textContent = match[1];
-      sizer.appendChild(flag);
-      sizer.appendChild(document.createTextNode(" " + match[2]));
+      if (hasFlag) {
+        var flag = document.createElement("span");
+        flag.className = "flag";
+        flag.textContent = match[1];
+        sizer.appendChild(flag);
+      }
+      var name = document.createElement("span");
+      name.className = "name";
+      name.textContent = hasFlag ? match[2] : text;
+      sizer.appendChild(name);
     });
   };
   if (control) {

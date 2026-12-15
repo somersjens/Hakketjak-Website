@@ -99,7 +99,7 @@ body.tone-swipe {
   border-bottom-color: rgb(var(--primary) / 0.4);
 }
 .tone-swipe .footer { color: rgb(var(--muted)); }
-.tone-swipe .footer a, .tone-swipe .language-select-wrap .select-sizer, .light-text {
+.tone-swipe .footer a, .tone-swipe .select-sizer .name, .light-text {
   background: var(--light);
   -webkit-background-clip: text;
   background-clip: text;
@@ -114,7 +114,12 @@ body.tone-swipe {
 .tone-swipe .language-control select { color: transparent; -webkit-text-fill-color: transparent; }
 .tone-swipe .language-control select option { -webkit-text-fill-color: #fff; }
 .tone-swipe .language-select-wrap::after { border-color: #6f63ff; }
-.tone-swipe .select-sizer .flag { -webkit-text-fill-color: initial; color: #fff; margin-right: 0.3em; }
+/* chrome.js puts the name in its own span: the gradient stays off the
+   flag emoji, whose transparent corners would show it. */
+.tone-swipe .select-sizer { color: rgb(var(--primary)); }
+.tone-swipe .select-sizer .flag { margin-right: 0.3em; }
+/* The bar stays above the light below it. */
+.tone-swipe .language-shell { position: relative; z-index: 10; }
 
 /* Contact form */
 .tone-swipe .contact-card .info { background: rgba(255, 255, 255, 0.03); border-color: var(--line); }
@@ -157,7 +162,7 @@ video.light { display: block; width: 100%; height: 100%; mix-blend-mode: screen;
 
 /* Hero */
 .swipe-hero { text-align: center; padding: 0 0 clamp(36px, 6vw, 64px); }
-.hero-light { width: clamp(250px, 36vw, 400px); aspect-ratio: 1; margin: clamp(-10px, -1vw, 0px) auto 0; }
+.hero-light { width: clamp(250px, 36vw, 400px); aspect-ratio: 1; margin: 0 auto; }
 .swipe-hero h1 { margin: clamp(-8px, -1vw, 0px) auto 14px; }
 .light-text { padding-right: 0.05em; }
 .swipe-hero .lead { max-width: 34ch; }
@@ -172,30 +177,61 @@ video.light { display: block; width: 100%; height: 100%; mix-blend-mode: screen;
 .section-head p { margin: 0 auto; color: rgb(var(--muted)); font-size: var(--fs-lead); line-height: 1.55; }
 
 /* Ring style, as in the app: dark core, cyan → violet edge, blue halo. */
-.chip, .q-tab, .dot, .q-option, .q-continue, .video-toggle {
+.chip, .q-tab, .dot, .q-option, .q-continue, .hotspot, .demo-pause {
   -webkit-tap-highlight-color: transparent;
 }
 
 /* Two ways to match */
 .ways { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: clamp(26px, 4vw, 48px); }
 .way { display: grid; justify-items: center; gap: 22px; text-align: center; }
-.way .phone { width: clamp(236px, 25vw, 292px); border-radius: 46px; padding: 10px; }
-.way .screen { border-radius: 37px; }
+.way .phone { width: clamp(250px, 27vw, 320px); }
 .way-copy h3 { margin: 0 0 6px; color: #fff; font-size: clamp(1.25rem, 1.1rem + 0.6vw, 1.5rem); letter-spacing: -0.03em; line-height: 1.15; }
 .way-copy p { margin: 0 auto; max-width: 34ch; color: rgb(var(--muted)); font-size: var(--fs-body); line-height: 1.5; }
 .tone-swipe .video-note { margin: 26px 0 0; text-align: center; color: rgb(var(--muted) / 0.75); font-size: 0.88rem; }
-.video-toggle {
-  position: absolute; z-index: 6; right: 22px; bottom: 30px;
-  width: 38px; height: 38px; border-radius: 50%; cursor: pointer;
-  display: grid; place-items: center; color: #fff;
-  border: 1.5px solid transparent;
-  background: linear-gradient(var(--core), var(--core)) padding-box, var(--light) border-box;
-  box-shadow: 0 0 14px rgba(41, 82, 255, 0.45);
+/* Under each demo, as in the app: the main button, and pausing below it. */
+.demo-controls { display: grid; justify-items: center; gap: 4px; margin-top: -4px; }
+.demo-controls .btn { min-width: 236px; font-family: inherit; cursor: pointer; }
+.demo-pause {
+  appearance: none; border: 0; background: none; cursor: pointer; padding: 8px 12px;
+  color: rgba(255, 255, 255, 0.82); font: inherit; font-size: 0.95rem; font-weight: 650;
 }
-.video-toggle svg { width: 14px; height: 14px; }
-.video-toggle .play { display: none; }
-.video-toggle[aria-pressed="false"] .play { display: block; }
-.video-toggle[aria-pressed="false"] .pause { display: none; }
+.demo-pause:hover { color: #fff; }
+.demo-pause .when-paused, .demo-pause[aria-pressed="true"] .when-playing { display: none; }
+.demo-pause[aria-pressed="true"] .when-paused { display: inline; }
+
+/* The manual demo's result: the card and the scores open as in the app. */
+.hotspots { position: absolute; z-index: 4; inset: 0; }
+.hotspots[hidden], .detail[hidden] { display: none; }
+.hotspot {
+  position: absolute; appearance: none; padding: 0; cursor: pointer; border-radius: 999px;
+  border: 0; background: transparent;
+}
+.hotspot::after {
+  content: ""; position: absolute; inset: 0; border-radius: inherit;
+  border: 1.5px solid rgba(51, 207, 255, 0.75); box-shadow: 0 0 16px rgba(41, 110, 255, 0.55);
+  opacity: 0; animation: hotspotHint 2.4s ease-out 0.4s 2;
+}
+.hotspot:hover::after, .hotspot:focus-visible::after { opacity: 1; animation: none; }
+@keyframes hotspotHint { 0%, 100% { opacity: 0; } 35% { opacity: 1; } }
+.detail {
+  position: absolute; z-index: 5; inset: 0; display: flex; align-items: flex-end;
+  background: rgba(0, 1, 6, 0.55); animation: detailFade 0.25s ease-out;
+}
+.detail-close { position: absolute; inset: 0; width: 100%; border: 0; background: transparent; cursor: pointer; }
+.detail-panel {
+  position: relative; width: 100%; max-height: 94%; overflow-y: auto; overscroll-behavior: contain;
+  border-radius: calc(30 * var(--pt)) calc(30 * var(--pt)) 0 0; scrollbar-width: none;
+  animation: detailUp 0.36s cubic-bezier(0.2, 0.8, 0.2, 1);
+}
+.detail-panel::-webkit-scrollbar { display: none; }
+/* The picture ends where the phone's screen did: fade it out there. */
+.detail-panel img {
+  display: block; width: 100%; height: auto;
+  -webkit-mask-image: linear-gradient(#000 calc(100% - 70px), transparent);
+  mask-image: linear-gradient(#000 calc(100% - 70px), transparent);
+}
+@keyframes detailFade { from { opacity: 0; } }
+@keyframes detailUp { from { transform: translateY(40%); opacity: 0; } }
 
 /* Questionnaire showcase */
 .try-grid {
@@ -225,9 +261,9 @@ video.light { display: block; width: 100%; height: 100%; mix-blend-mode: screen;
   --pt: calc(100cqw / 402);
   position: relative;
   width: clamp(268px, 29vw, 330px);
-  aspect-ratio: 402 / 874;
+  aspect-ratio: 402 / 636;
   padding: 11px;
-  border-radius: 52px;
+  border-radius: 46px;
   background: linear-gradient(150deg, #2a2f42, #0b0d16 40%, #1b1f2e 75%, #34394d);
   box-shadow: 0 0 0 1px rgba(255, 255, 255, 0.08), 0 40px 90px rgba(0, 0, 0, 0.6), 0 0 120px rgba(41, 82, 255, 0.2);
   flex: 0 0 auto;
@@ -237,31 +273,22 @@ video.light { display: block; width: 100%; height: 100%; mix-blend-mode: screen;
 .phone::after { right: -3px; top: 28%; height: 13%; }
 .screen {
   position: relative; width: 100%; height: 100%; overflow: hidden;
-  border-radius: 42px; background: #020309; container-type: inline-size; isolation: isolate;
+  border-radius: 36px; background: #020309; container-type: inline-size; isolation: isolate;
 }
 .screen > video { display: block; width: 100%; height: 100%; object-fit: cover; background: #000208; }
-.status-mask {
-  position: absolute; z-index: 4; inset: 0 0 auto 0; height: calc(62 * var(--pt)); pointer-events: none;
-  background: linear-gradient(#000208 78%, rgba(0, 2, 8, 0));
-}
-.island {
-  position: absolute; z-index: 5; top: calc(11 * var(--pt)); left: 50%; transform: translateX(-50%);
-  width: calc(124 * var(--pt)); height: calc(36 * var(--pt)); border-radius: 99px; background: #000;
-}
-.home-indicator {
-  position: absolute; z-index: 6; bottom: calc(8 * var(--pt)); left: 50%; transform: translateX(-50%);
-  width: calc(136 * var(--pt)); height: calc(5 * var(--pt)); border-radius: 9px; background: rgba(255, 255, 255, 0.78);
-}
 
 /* The questionnaire inside the phone, in app points (--pt). */
 .q-light {
-  position: absolute; z-index: 0; top: calc(-4 * var(--pt)); left: 50%; transform: translateX(-50%);
-  width: calc(206 * var(--pt)); aspect-ratio: 1; opacity: 0.5; pointer-events: none;
+  position: absolute; top: calc(-2 * var(--pt)); left: calc(50% - 75 * var(--pt));
+  width: calc(150 * var(--pt)); aspect-ratio: 1; pointer-events: none;
 }
+/* No opacity, transform or z-index on the wrapper: each would make it a
+   group of its own, drawing the video's black instead of blending it away. */
+.q-light video { opacity: 0.75; }
 .q-app { position: absolute; z-index: 1; inset: 0; display: flex; flex-direction: column; color: #fff; }
 .q-scroll {
   position: relative; flex: 1 1 auto; overflow-y: auto; overscroll-behavior: contain;
-  padding: calc(76 * var(--pt)) calc(22 * var(--pt)) calc(12 * var(--pt));
+  padding: calc(124 * var(--pt)) calc(22 * var(--pt)) calc(12 * var(--pt));
   scrollbar-width: none;
 }
 .q-scroll::-webkit-scrollbar { display: none; }
@@ -374,24 +401,30 @@ video.light { display: block; width: 100%; height: 100%; mix-blend-mode: screen;
 @keyframes stepIn { from { opacity: 0; transform: translateX(7%); } to { opacity: 1; transform: none; } }
 @keyframes stepBack { from { opacity: 0; transform: translateX(-7%); } to { opacity: 1; transform: none; } }
 
-/* What a match sees, and privacy */
-.sees, .pillars { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 14px; }
-.sees .card h3, .pillar h3 { margin: 0 0 6px; color: #fff; font-size: var(--fs-card-title); letter-spacing: -0.02em; line-height: 1.2; }
-.sees .card p, .pillar p { margin: 0; line-height: 1.5; }
+/* What a match sees, beside the questions */
+.sees { margin-top: 30px; padding-top: 24px; border-top: 1px solid var(--line); }
+.sees h3 { margin: 0 0 14px; color: #fff; font-size: var(--fs-card-title); letter-spacing: -0.02em; }
+.sees dl { display: grid; gap: 14px; margin: 0; }
+.sees dt { color: #fff; font-weight: 750; line-height: 1.3; }
+.sees dd { margin: 3px 0 0; color: rgb(var(--muted)); line-height: 1.5; }
+
+/* What makes Stop Swiping different */
+.pillars { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 14px; }
+.pillar h3 { margin: 0 0 6px; color: #fff; font-size: var(--fs-card-title); letter-spacing: -0.02em; line-height: 1.2; }
+.pillar p { margin: 0; line-height: 1.5; }
 .pillar svg { width: 32px; height: 32px; margin-bottom: 12px; }
 
-/* Closing */
-.final { text-align: center; padding: clamp(30px, 5vw, 54px) 0 8px; }
-.final-light { width: clamp(170px, 20vw, 230px); aspect-ratio: 1; margin: 0 auto -6px; }
-.final h2 { margin: 0; color: #fff; font-size: clamp(1.8rem, 1.3rem + 2vw, 2.8rem); line-height: 1.05; letter-spacing: -0.045em; }
-
 @media (max-width: 980px) {
-  .sees, .pillars { grid-template-columns: 1fr; }
+  .pillars { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+@media (max-width: 620px) {
+  .pillars { grid-template-columns: 1fr; }
 }
 @media (max-width: 860px) {
   .try-grid { grid-template-columns: 1fr; }
   .try-grid .phone { margin: 0 auto; order: -1; }
   .try-copy { text-align: center; }
+  .sees { text-align: left; }
   .chips { justify-content: center; }
   .ways { grid-template-columns: 1fr; }
 }

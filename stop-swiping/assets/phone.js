@@ -284,12 +284,15 @@
   var videos = Array.prototype.slice.call(document.querySelectorAll("video[data-demo]"));
   var visible = new Map();
   var userPaused = new Map();
+  var held = new Map();          // paused while a detail is open
+  var closers = new Map();
 
   function sourceFor(video, ext) { return "/stop-swiping/videos/" + video.getAttribute("data-demo") + "-" + lang() + "." + ext; }
 
   function setLanguage(video) {
     var src = sourceFor(video, "mp4");
     if (video.getAttribute("data-src") === src) return;
+    if (closers.get(video)) closers.get(video)(false);
     video.setAttribute("data-src", src);
     video.poster = sourceFor(video, "jpg");
     if (video.getAttribute("src")) {
@@ -304,27 +307,118 @@
     if (attempt && attempt.catch) attempt.catch(function () {});
   }
 
-  // The button shows the visitor's choice: playing (pressed) or paused.
+  // Under each demo, as in the app: "Play from beginning", and pausing below it.
   videos.forEach(function (video) {
     setLanguage(video);
     userPaused.set(video, reduceMotion);
-    var button = video.closest(".phone").querySelector(".video-toggle");
-    if (!button) return;
-    button.setAttribute("aria-pressed", String(!userPaused.get(video)));
-    button.addEventListener("click", function () {
-      var pause = !userPaused.get(video);
-      userPaused.set(video, pause);
-      button.setAttribute("aria-pressed", String(!pause));
-      if (pause) video.pause(); else play(video);
+    var way = video.closest(".way");
+    var pause = way && way.querySelector(".demo-pause");
+    var restart = way && way.querySelector(".demo-restart");
+    if (!pause || !restart) return;
+    function show() { pause.setAttribute("aria-pressed", String(!!userPaused.get(video))); }
+    show();
+    pause.addEventListener("click", function () {
+      var paused = !userPaused.get(video);
+      userPaused.set(video, paused);
+      show();
+      if (paused) { video.pause(); return; }
+      if (closers.get(video)) closers.get(video)(false);
+      play(video);
+    });
+    restart.addEventListener("click", function () {
+      if (closers.get(video)) closers.get(video)(false);
+      userPaused.set(video, false);
+      show();
+      if (!video.getAttribute("src")) video.src = video.getAttribute("data-src");
+      video.currentTime = 0;
+      play(video);
     });
   });
+
+  // The manual demo's results: the card button and the three scores open
+  // what the app shows, photographed from the app in the same demo.
+  // Places in points of the app's 402 pt wide screen: centre x, centre y, width, height.
+  var CROP_TOP = 66;   // points above the video's top edge (tools/record-website-demos.sh)
+  var SPOTS = {
+    nomatch: { card: [359, 96, 56, 56], together: [201, 300, 200, 112], yours: [84, 451, 150, 104], theirs: [318, 451, 164, 104] },
+    match: { card: [359, 96, 56, 56], together: [201, 354, 220, 124], yours: [84, 538, 150, 104], theirs: [318, 538, 164, 104] }
+  };
+  var manual = document.querySelector('video[data-demo="manual"]');
+  var spots = manual && manual.parentNode.querySelector(".hotspots");
+  var detail = manual && manual.parentNode.querySelector(".detail");
+  if (manual && spots && detail) {
+    var image = detail.querySelector("img");
+    var closeButton = detail.querySelector(".detail-close");
+    var result = null;
+    var lastSpot = null;
+
+    var moments = function () {
+      try { return JSON.parse(manual.getAttribute("data-moments-" + lang()) || "[]"); } catch (e) { return []; }
+    };
+    var place = function (which) {
+      Array.prototype.forEach.call(spots.querySelectorAll(".hotspot"), function (spot) {
+        var r = SPOTS[which][spot.getAttribute("data-detail")];
+        spot.style.left = "calc(" + (r[0] - r[2] / 2) + " * var(--pt))";
+        spot.style.top = "calc(" + (r[1] - r[3] / 2 - CROP_TOP) + " * var(--pt))";
+        spot.style.width = "calc(" + r[2] + " * var(--pt))";
+        spot.style.height = "calc(" + r[3] + " * var(--pt))";
+        spot.style.borderRadius = spot.getAttribute("data-detail") === "card" ? "50%" : "calc(28 * var(--pt))";
+      });
+    };
+    var update = function () {
+      var time = manual.currentTime, found = null;
+      moments().forEach(function (span, i) {
+        // The result settles for a moment before it can be opened.
+        if (time >= span[0] + 0.5 && time <= span[1]) found = i === 0 ? "nomatch" : "match";
+      });
+      if (!detail.hidden || found === result) return;
+      result = found;
+      spots.hidden = !found;
+      if (found) {
+        place(found);
+        // Replay the hint each time the result appears.
+        Array.prototype.forEach.call(spots.querySelectorAll(".hotspot"), function (spot) {
+          spot.style.animation = "none"; void spot.offsetWidth; spot.style.animation = "";
+        });
+      }
+    };
+    manual.addEventListener("timeupdate", update);
+    manual.addEventListener("seeked", update);
+
+    var close = function (resume) {
+      if (detail.hidden) return;
+      detail.hidden = true;
+      image.removeAttribute("src");
+      held.set(manual, false);
+      if (resume !== false && visible.get(manual) && !userPaused.get(manual)) play(manual);
+      if (resume !== false && lastSpot) lastSpot.focus();
+    };
+    closers.set(manual, close);
+    Array.prototype.forEach.call(spots.querySelectorAll(".hotspot"), function (spot) {
+      spot.addEventListener("click", function () {
+        if (!result) return;
+        lastSpot = spot;
+        held.set(manual, true);
+        manual.pause();
+        image.src = "/stop-swiping/videos/details/" + lang() + "/" + result + "-" + spot.getAttribute("data-detail") + ".jpg";
+        image.alt = spot.getAttribute("aria-label");
+        detail.hidden = false;
+        detail.querySelector(".detail-panel").scrollTop = 0;
+        closeButton.focus({ preventScroll: true });
+      });
+    });
+    closeButton.addEventListener("click", function () { close(); });
+    document.addEventListener("keydown", function (event) {
+      if (event.key === "Escape") close();
+    });
+  }
 
   if ("IntersectionObserver" in window) {
     var observer = new IntersectionObserver(function (entries) {
       entries.forEach(function (entry) {
         var video = entry.target;
         visible.set(video, entry.isIntersecting);
-        if (entry.isIntersecting && !userPaused.get(video)) play(video);
+        if (entry.isIntersecting && !userPaused.get(video) && !held.get(video)) play(video);
         else if (!entry.isIntersecting && !video.paused) video.pause();
       });
     }, { threshold: 0.35 });
