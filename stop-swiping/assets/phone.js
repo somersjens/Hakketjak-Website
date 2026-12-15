@@ -22,6 +22,22 @@
     if (text !== undefined) node.textContent = text;
     return node;
   }
+  // Keeps a group of headings on one line each, all at the same size: the
+  // size the longest of them fits at, never larger than the style's own.
+  function fitTogether(nodes) {
+    var shown = Array.prototype.filter.call(nodes, function (node) { return node.offsetWidth > 0; });
+    shown.forEach(function (node) { node.style.fontSize = ""; });
+    var scale = 1;
+    shown.forEach(function (node) {
+      if (node.scrollWidth > node.clientWidth) scale = Math.min(scale, node.clientWidth / node.scrollWidth);
+    });
+    if (scale < 1) {
+      shown.forEach(function (node) {
+        node.style.fontSize = (parseFloat(getComputedStyle(node).fontSize) * scale * 0.98) + "px";
+      });
+    }
+  }
+
   function lowerFirst(text) { return text.charAt(0).toLocaleLowerCase(lang()) + text.slice(1); }
 
   // ------------------------------------------------------------ questionnaire
@@ -230,6 +246,7 @@
       app.appendChild(foot);
       scroll.scrollTop = scrollTop;
       syncChrome();
+      fitTogether(app.querySelectorAll(".q-card h4"));
     };
 
     var go = function (target) {
@@ -241,34 +258,57 @@
       render(direction);
     };
 
-    var chips = document.querySelectorAll("[data-jump]");
+    var picker = document.getElementById("q-section");
     var counter = document.getElementById("q-counter");
+    var fillPicker = function () {
+      if (!picker) return;
+      picker.textContent = "";
+      var add = function (id, title, count) {
+        var option = el("option", "", title + " (" + count + ")");
+        option.value = id;
+        picker.appendChild(option);
+      };
+      add("basics", ui("basics"), DATA.basics.length);
+      DATA.sections.forEach(function (section) { add(section.id, t(section.title), section.questions.length); });
+    };
     var syncChrome = function () {
-      var current = done ? null : screens[index].section;
-      Array.prototype.forEach.call(chips, function (chip) {
-        chip.setAttribute("aria-current", chip.getAttribute("data-jump") === current ? "true" : "false");
-      });
+      if (picker && !done) picker.value = screens[index].section;
       if (counter) counter.textContent = done ? ui("done") : format(ui("counter"), index + 1, screens.length);
     };
-    Array.prototype.forEach.call(chips, function (chip) {
-      chip.addEventListener("click", function () {
-        var id = chip.getAttribute("data-jump");
+    if (picker) {
+      fillPicker();
+      picker.addEventListener("change", function () {
         for (var i = 0; i < screens.length; i++) {
-          if (screens[i].section === id) { go(i); break; }
+          if (screens[i].section === picker.value) { go(i); break; }
         }
-        // On a phone the buttons sit below the questionnaire: bring it back into view.
+        // On a phone the menu sits below the questionnaire: bring it back into view.
         var phone = document.getElementById("question-phone");
         var box = phone && phone.getBoundingClientRect();
         if (box && (box.top < 0 || box.bottom > window.innerHeight)) {
           phone.scrollIntoView({ behavior: reduceMotion ? "auto" : "smooth", block: "center" });
         }
       });
-    });
+    }
 
     render(0);
-    new MutationObserver(function () { render(0); })
+    new MutationObserver(function () { fillPicker(); render(0); })
       .observe(document.documentElement, { attributes: true, attributeFilter: ["lang"] });
   }
+
+  // The six differences: every title on one line, all at one size.
+  var titles = document.querySelectorAll(".pillar h3");
+  var fitTitles = function () { fitTogether(titles); };
+  fitTitles();
+  new MutationObserver(fitTitles).observe(document.documentElement, { attributes: true, attributeFilter: ["lang"] });
+  var resizing = null;
+  window.addEventListener("resize", function () {
+    clearTimeout(resizing);
+    resizing = setTimeout(function () {
+      fitTitles();
+      if (app) fitTogether(app.querySelectorAll(".q-card h4"));
+    }, 120);
+  });
+  if (document.fonts && document.fonts.ready) document.fonts.ready.then(fitTitles);
 
   // ------------------------------------------------------------ welcome light
 
@@ -345,7 +385,7 @@
   // The manual demo's results: the card button and the three scores open
   // what the app shows, photographed from the app in the same demo.
   // Places in points of the app's 402 pt wide screen: centre x, centre y, width, height.
-  var CROP_TOP = 66;   // points above the video's top edge (tools/record-website-demos.sh)
+  var CROP_TOP = 48;   // points above the video's top edge (tools/record-website-demos.sh)
   var SPOTS = {
     nomatch: { card: [359, 96, 56, 56], together: [201, 300, 200, 112], yours: [84, 451, 150, 104], theirs: [318, 451, 164, 104] },
     match: { card: [359, 96, 56, 56], together: [201, 354, 220, 124], yours: [84, 538, 150, 104], theirs: [318, 538, 164, 104] }
