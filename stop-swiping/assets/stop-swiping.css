@@ -50,6 +50,24 @@ body.tone-swipe {
   box-shadow: 0 18px 50px rgba(0, 0, 0, 0.35);
 }
 .tone-swipe .card p, .tone-swipe .fact, .tone-swipe .policy li { color: rgb(var(--muted)); }
+
+/* Content blocks get the app's faint light edge (onboardingSurface: the
+   cyan → blue → violet gradient, fading out towards the far corner). */
+.tone-swipe .panel, .tone-swipe .card, .tone-swipe .contact-card .info {
+  position: relative;
+  border-color: transparent;
+}
+.tone-swipe .panel::before, .tone-swipe .card::before, .tone-swipe .contact-card .info::before {
+  content: ""; position: absolute; inset: -1px; z-index: 0; pointer-events: none;
+  border-radius: inherit; padding: 1px;
+  background: linear-gradient(135deg, rgba(51, 207, 255, 0.6), rgba(41, 82, 255, 0.36) 45%, rgba(155, 77, 255, 0.3));
+  -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
+  -webkit-mask-composite: xor;
+  mask-composite: exclude;
+}
+.tone-swipe .panel::before {
+  background: linear-gradient(135deg, rgba(51, 207, 255, 0.42), rgba(41, 82, 255, 0.24) 45%, rgba(155, 77, 255, 0.2));
+}
 .tone-swipe .lead { color: rgb(var(--muted)); }
 .tone-swipe h1 { color: #fff; }
 
@@ -163,11 +181,11 @@ video.light { display: block; width: 100%; height: 100%; mix-blend-mode: screen;
 .hero-light { width: clamp(250px, 36vw, 400px); aspect-ratio: 1; margin: 0 auto; }
 .swipe-hero h1 { margin: clamp(-8px, -1vw, 0px) auto 14px; }
 .light-text { padding-right: 0.05em; }
-.swipe-hero .lead { max-width: 34ch; }
+.swipe-hero .lead { max-width: 34ch; text-wrap: balance; }
 
 /* Sections */
 .section-head { max-width: 680px; margin: 0 auto 26px; text-align: center; }
-.section-head .kicker { margin: 0 auto 10px; }
+.section-head .kicker { margin: 0 auto; font-size: clamp(1.15rem, 1rem + 0.6vw, 1.45rem); }
 .section-head h2 {
   margin: 0 0 10px; color: #fff;
   font-size: clamp(1.7rem, 1.2rem + 2vw, 2.7rem); line-height: 1.06; letter-spacing: -0.045em; font-weight: 860;
@@ -240,25 +258,61 @@ video.light { display: block; width: 100%; height: 100%; mix-blend-mode: screen;
 
 /* Questionnaire showcase */
 .try-grid {
-  display: grid; grid-template-columns: minmax(0, 1fr) auto; align-items: center;
-  gap: clamp(24px, 5vw, 64px); max-width: 920px; margin: 0 auto;
+  display: grid; grid-template-columns: minmax(0, 27rem) auto; align-items: center; justify-content: center;
+  gap: clamp(32px, 7vw, 96px); max-width: 980px; margin: 0 auto;
 }
-.section-pick { position: relative; max-width: 380px; margin: 0 0 14px; }
-.section-pick::after {
-  content: ""; position: absolute; right: 18px; top: 50%; width: 8px; height: 8px; pointer-events: none;
-  border-right: 2px solid #fff; border-bottom: 2px solid #fff; transform: translateY(-70%) rotate(45deg);
-}
-.section-pick select {
-  appearance: none; -webkit-appearance: none; width: 100%; cursor: pointer;
-  padding: 12px 44px 12px 16px; border-radius: 16px; border: 1.5px solid transparent;
-  background: linear-gradient(var(--core), var(--core)) padding-box, var(--light) border-box;
-  box-shadow: 0 0 18px rgba(41, 82, 255, 0.3);
-  color: #fff; font: inherit; font-size: 0.98rem; font-weight: 750;
-}
-.section-pick select option { color: #fff; background: #0b0e1d; }
-.counter { margin: 0 0 4px; color: rgb(var(--muted)); font-size: var(--fs-small); font-weight: 700; }
-.q-phone-wrap { display: grid; justify-items: center; gap: 12px; }
+.q-phone-wrap { display: grid; justify-items: center; gap: 14px; width: clamp(268px, 29vw, 330px); }
+.q-phone-wrap .phone { width: 100%; }
 .note { margin: 0; color: rgb(var(--muted) / 0.75); font-size: 0.85rem; }
+
+/* Section menu: a ring button with its own list, not the system menu. */
+.section-menu { position: relative; z-index: 6; width: 100%; }
+.section-button {
+  appearance: none; cursor: pointer; width: 100%;
+  display: flex; align-items: center; gap: 12px;
+  padding: 13px 16px 13px 18px; border-radius: 18px;
+  border: 1.5px solid transparent;
+  background: linear-gradient(var(--core), var(--core)) padding-box, var(--light) border-box;
+  box-shadow: 0 0 18px rgba(41, 82, 255, 0.3), 0 0 5px rgba(51, 207, 255, 0.2);
+  color: #fff; font: inherit; font-size: 1rem; font-weight: 750; text-align: left;
+  -webkit-tap-highlight-color: transparent;
+}
+.section-name { flex: 1 1 auto; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.section-count { flex: 0 0 auto; color: rgb(var(--muted)); font-size: 0.88rem; font-weight: 650; font-variant-numeric: tabular-nums; }
+.chevron {
+  flex: 0 0 auto; width: 8px; height: 8px; margin: 0 4px 3px 2px;
+  border-right: 2px solid #fff; border-bottom: 2px solid #fff; transform: rotate(45deg);
+  transition: transform 0.2s, margin 0.2s;
+}
+.section-button[aria-expanded="true"] .chevron { transform: rotate(-135deg); margin-bottom: -3px; }
+.section-list {
+  position: absolute; left: 0; right: 0; top: calc(100% + 8px);
+  max-height: min(60vh, 420px); overflow-y: auto; overscroll-behavior: contain;
+  margin: 0; padding: 6px; list-style: none; border-radius: 20px;
+  border: 1px solid transparent;
+  background: linear-gradient(rgba(9, 11, 24, 0.97), rgba(9, 11, 24, 0.97)) padding-box,
+    linear-gradient(135deg, rgba(51, 207, 255, 0.55), rgba(41, 82, 255, 0.3) 45%, rgba(155, 77, 255, 0.4)) border-box;
+  box-shadow: 0 24px 60px rgba(0, 0, 0, 0.6), 0 0 30px rgba(41, 82, 255, 0.18);
+  backdrop-filter: blur(18px); -webkit-backdrop-filter: blur(18px);
+  animation: menuIn 0.18s ease-out;
+  scrollbar-width: thin; scrollbar-color: rgba(255, 255, 255, 0.2) transparent;
+}
+.section-list[hidden] { display: none; }
+.section-list:focus { outline: none; }
+.section-item {
+  display: flex; align-items: center; gap: 12px; cursor: pointer;
+  padding: 11px 14px; border-radius: 14px; border: 1.5px solid transparent;
+  color: rgba(255, 255, 255, 0.82); font-size: 0.97rem; font-weight: 600; line-height: 1.25;
+}
+.section-item-name { flex: 1 1 auto; }
+.section-item-count { color: rgb(var(--muted) / 0.8); font-size: 0.85rem; font-variant-numeric: tabular-nums; }
+.section-item.active { background: rgba(255, 255, 255, 0.06); color: #fff; }
+.section-item[aria-selected="true"] {
+  background: linear-gradient(#0b1233, #0b1233) padding-box, var(--light) border-box;
+  color: #fff; box-shadow: 0 0 12px rgba(41, 82, 255, 0.3);
+}
+.section-item[aria-selected="true"] .section-item-count { color: #7fdcff; }
+@keyframes menuIn { from { opacity: 0; transform: translateY(-6px); } }
 
 /* Phone */
 .phone {
@@ -399,11 +453,15 @@ video.light { display: block; width: 100%; height: 100%; mix-blend-mode: screen;
 @keyframes stepBack { from { opacity: 0; transform: translateX(-7%); } to { opacity: 1; transform: none; } }
 
 /* What a match sees, beside the questions */
-.sees { margin-top: 30px; padding-top: 24px; border-top: 1px solid var(--line); }
-.sees h3 { margin: 0 0 14px; color: #fff; font-size: var(--fs-card-title); letter-spacing: -0.02em; }
-.sees dl { display: grid; gap: 14px; margin: 0; }
-.sees dt { color: #fff; font-weight: 750; line-height: 1.3; }
-.sees dd { margin: 3px 0 0; color: rgb(var(--muted)); line-height: 1.5; }
+.sees h3 {
+  margin: 0 0 22px; color: #fff;
+  font-size: clamp(1.45rem, 1.15rem + 1.2vw, 2rem); line-height: 1.1; letter-spacing: -0.035em; font-weight: 820;
+}
+.sees dl { display: grid; gap: clamp(18px, 2.4vw, 26px); margin: 0; }
+.sees dl > div { padding-left: 18px; border-left: 2px solid transparent;
+  border-image: linear-gradient(180deg, var(--cyan), var(--blue) 55%, var(--violet)) 1; }
+.sees dt { color: #fff; font-size: var(--fs-card-title); font-weight: 760; line-height: 1.25; letter-spacing: -0.015em; }
+.sees dd { margin: 6px 0 0; color: rgb(var(--muted)); font-size: var(--fs-body); line-height: 1.55; }
 
 /* What makes Stop Swiping different */
 .pillars { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 14px; }
@@ -422,14 +480,24 @@ video.light { display: block; width: 100%; height: 100%; mix-blend-mode: screen;
   .pillars { grid-template-columns: 1fr; }
 }
 @media (max-width: 860px) {
-  .try-grid { grid-template-columns: 1fr; }
+  .try-grid { grid-template-columns: minmax(0, 1fr); justify-items: center; }
   .try-grid .q-phone-wrap { order: -1; }
-  .try-copy { text-align: center; }
-  .sees { text-align: left; }
-  .section-pick { margin-left: auto; margin-right: auto; }
+  .try-copy { max-width: 30rem; }
   .ways { grid-template-columns: 1fr; }
 }
 @media (max-width: 520px) {
-  .phone { width: min(84vw, 330px); }
+  .phone, .q-phone-wrap { width: min(84vw, 330px); }
+}
+
+/* Hero buttons: App Store, then Privacy and Contact. On small screens the
+   two sit under the App Store button and share its width. */
+.tone-swipe .cta.trio .btn { min-width: 0; }
+@media (max-width: 720px) {
+  .tone-swipe .cta.trio {
+    display: grid; grid-template-columns: 1fr 1fr; gap: 10px;
+    width: min(100%, 360px); margin-left: auto; margin-right: auto;
+  }
+  .tone-swipe .cta.trio .btn:first-child { grid-column: 1 / -1; }
+  .tone-swipe .cta.trio .btn.secondary { min-height: 44px; padding: 10px 12px; }
 }
 .tone-swipe .contact-card .info a:not(.mail) { color: rgb(var(--primary)); font-weight: 760; text-decoration: none; border-bottom: 1px solid rgb(var(--primary) / 0.4); }

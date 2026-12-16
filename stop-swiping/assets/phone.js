@@ -258,35 +258,100 @@
       render(direction);
     };
 
-    var picker = document.getElementById("q-section");
+    // The section menu above the phone: a button with the current section and
+    // question number, opening a list of every section in the ring style.
+    var menu = document.getElementById("q-menu");
+    var button = document.getElementById("q-section");
+    var nameEl = document.getElementById("q-section-name");
     var counter = document.getElementById("q-counter");
+    var list = document.getElementById("q-section-list");
+    var current = "basics";
+    var sectionTitle = function (id) {
+      if (id === "basics") return ui("basics");
+      for (var i = 0; i < DATA.sections.length; i++) {
+        if (DATA.sections[i].id === id) return t(DATA.sections[i].title);
+      }
+      return "";
+    };
+    var items = function () { return list ? Array.prototype.slice.call(list.children) : []; };
     var fillPicker = function () {
-      if (!picker) return;
-      picker.textContent = "";
+      if (!list) return;
+      list.textContent = "";
       var add = function (id, title, count) {
-        var option = el("option", "", title + " (" + count + ")");
-        option.value = id;
-        picker.appendChild(option);
+        var item = el("li", "section-item");
+        item.id = "q-section-" + id;
+        item.setAttribute("role", "option");
+        item.dataset.section = id;
+        item.appendChild(el("span", "section-item-name", title));
+        item.appendChild(el("span", "section-item-count", String(count)));
+        item.addEventListener("click", function () { pick(id); });
+        list.appendChild(item);
       };
       add("basics", ui("basics"), DATA.basics.length);
       DATA.sections.forEach(function (section) { add(section.id, t(section.title), section.questions.length); });
     };
-    var syncChrome = function () {
-      if (picker && !done) picker.value = screens[index].section;
-      if (counter) counter.textContent = done ? ui("done") : format(ui("counter"), index + 1, screens.length);
+    var highlight = function (item) {
+      items().forEach(function (other) { other.classList.toggle("active", other === item); });
+      if (item) {
+        list.setAttribute("aria-activedescendant", item.id);
+        item.scrollIntoView({ block: "nearest" });
+      }
     };
-    if (picker) {
+    var isOpen = function () { return list && !list.hidden; };
+    var openMenu = function () {
+      if (!list) return;
+      list.hidden = false;
+      button.setAttribute("aria-expanded", "true");
+      highlight(document.getElementById("q-section-" + current));
+      list.focus({ preventScroll: true });
+    };
+    var closeMenu = function (refocus) {
+      if (!isOpen()) return;
+      list.hidden = true;
+      button.setAttribute("aria-expanded", "false");
+      if (refocus) button.focus({ preventScroll: true });
+    };
+    var pick = function (id) {
+      closeMenu(true);
+      for (var i = 0; i < screens.length; i++) {
+        if (screens[i].section === id) { go(i); break; }
+      }
+    };
+    var syncChrome = function () {
+      if (!done) current = screens[index].section;
+      if (nameEl) nameEl.textContent = sectionTitle(current);
+      if (counter) {
+        var at = done ? screens.length : index + 1;
+        counter.textContent = at + "/" + screens.length;
+        counter.setAttribute("aria-label", done ? ui("done") : format(ui("counter"), at, screens.length));
+      }
+      items().forEach(function (item) {
+        item.setAttribute("aria-selected", item.dataset.section === current ? "true" : "false");
+      });
+    };
+    if (button && list) {
       fillPicker();
-      picker.addEventListener("change", function () {
-        for (var i = 0; i < screens.length; i++) {
-          if (screens[i].section === picker.value) { go(i); break; }
-        }
-        // On a phone the menu sits below the questionnaire: bring it back into view.
-        var phone = document.getElementById("question-phone");
-        var box = phone && phone.getBoundingClientRect();
-        if (box && (box.top < 0 || box.bottom > window.innerHeight)) {
-          phone.scrollIntoView({ behavior: reduceMotion ? "auto" : "smooth", block: "center" });
-        }
+      button.addEventListener("click", function () { if (isOpen()) closeMenu(true); else openMenu(); });
+      button.addEventListener("keydown", function (event) {
+        if (event.key === "ArrowDown" || event.key === "ArrowUp") { event.preventDefault(); openMenu(); }
+      });
+      list.addEventListener("keydown", function (event) {
+        var all = items();
+        var at = all.indexOf(list.querySelector(".active"));
+        if (event.key === "ArrowDown") { event.preventDefault(); highlight(all[Math.min(all.length - 1, at + 1)]); }
+        else if (event.key === "ArrowUp") { event.preventDefault(); highlight(all[Math.max(0, at - 1)]); }
+        else if (event.key === "Home") { event.preventDefault(); highlight(all[0]); }
+        else if (event.key === "End") { event.preventDefault(); highlight(all[all.length - 1]); }
+        else if (event.key === "Enter" || event.key === " ") { event.preventDefault(); if (all[at]) pick(all[at].dataset.section); }
+        else if (event.key === "Escape") { event.preventDefault(); closeMenu(true); }
+        else if (event.key === "Tab") { closeMenu(false); }
+      });
+      list.addEventListener("mousemove", function (event) {
+        var item = event.target.closest && event.target.closest(".section-item");
+        if (item && !item.classList.contains("active")) highlight(item);
+      });
+      document.addEventListener("pointerdown", function (event) {
+        if (isOpen() && !menu.contains(event.target)) closeMenu(false);
       });
     }
 
