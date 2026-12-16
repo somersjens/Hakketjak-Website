@@ -328,6 +328,16 @@
       items().forEach(function (item) {
         item.setAttribute("aria-selected", item.dataset.section === current ? "true" : "false");
       });
+      // "What a match sees": only the line for this kind of question stays lit.
+      var screen = screens[index];
+      var kind = done ? null
+        : screen.kind === "scale" ? "scale"
+        : (screen.q.id === "religion" || screen.q.id === "partnerGenders") ? "private" : "basics";
+      Array.prototype.forEach.call(document.querySelectorAll(".sees [data-kind]"), function (line) {
+        var lit = !kind || line.dataset.kind === kind;
+        line.classList.toggle("dim", !lit);
+        line.classList.toggle("lit", !!kind && lit);
+      });
     };
     if (button && list) {
       fillPicker();
