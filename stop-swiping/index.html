@@ -14,7 +14,7 @@
   <link rel="icon" type="image/png" href="/assets/stop-swiping/app-icon.png">
   <link rel="apple-touch-icon" href="/assets/stop-swiping/app-icon.png">
   <link rel="stylesheet" href="/assets/site.css?v=23">
-  <link rel="stylesheet" href="/stop-swiping/assets/stop-swiping.css?v=fd1ae1323a">
+  <link rel="stylesheet" href="/stop-swiping/assets/stop-swiping.css?v=c13b2ab0cb">
 </head>
 <body class="tone-swipe">
   <div class="language-shell">
@@ -126,15 +126,15 @@
         <h2 class="kicker" id="try-title"><span class="nl">Probeer het zelf</span><span class="en">Try it yourself</span><span class="fr">Essaie toi-même</span><span class="de">Probier es selbst</span></h2>
       </div>
       <div class="try-grid">
-        <div class="try-copy">
-          <div class="sees">
-            <h3><span class="nl">Wat een match ziet</span><span class="en">What a match sees</span><span class="fr">Ce que voit un match</span><span class="de">Was ein Match sieht</span></h3>
-            <dl>
-            <div data-kind="scale"><dt><span class="nl">Persoonlijkheidsvragen</span><span class="en">Personality questions</span><span class="fr">Questions de personnalité</span><span class="de">Persönlichkeitsfragen</span></dt><dd><span class="nl">Alleen een score per categorie. Je losse antwoorden blijven verborgen.</span><span class="en">Only a score per category. Your single answers stay hidden.</span><span class="fr">Seulement un score par catégorie. Tes réponses une à une restent cachées.</span><span class="de">Nur ein Wert pro Kategorie. Deine einzelnen Antworten bleiben verborgen.</span></dd></div>
-            <div data-kind="basics"><dt><span class="nl">Basisgegevens en dealbreakers</span><span class="en">Basic details and dealbreakers</span><span class="fr">Infos de base et critères éliminatoires</span><span class="de">Basisinfos und Dealbreaker</span></dt><dd><span class="nl">Precies wat je invult, zoals leeftijd, lengte, kinderen en alcohol, plus wat je zoekt in een partner.</span><span class="en">Exactly what you filled in, such as age, height, children and alcohol, plus what you look for in a partner.</span><span class="fr">Exactement ce que tu as rempli, comme l’âge, la taille, les enfants et l’alcool, plus ce que tu cherches chez un partenaire.</span><span class="de">Genau das, was du angibst, etwa Alter, Größe, Kinder und Alkohol, dazu was du bei einer Partnerin oder einem Partner suchst.</span></dd></div>
-            <div data-kind="private"><dt><span class="nl">Religie en geaardheid</span><span class="en">Religion and orientation</span><span class="fr">Religion et orientation</span><span class="de">Religion und Orientierung</span></dt><dd><span class="nl">Alleen of jullie binnen elkaars wensen vallen, niet je antwoord.</span><span class="en">Only whether you fit each other’s wishes, not your answer.</span><span class="fr">Seulement si vous correspondez aux souhaits l’un de l’autre, pas ta réponse.</span><span class="de">Nur, ob ihr zu den Wünschen des anderen passt, nicht deine Antwort.</span></dd></div>
-            </dl>
+        <div class="q-phone-wrap">
+          <div class="phone" id="question-phone">
+            <div class="screen">
+              <div class="q-app" id="q-app"></div>
+            </div>
           </div>
+          <p class="note"><span class="nl">Antwoorden worden niet opgeslagen.</span><span class="en">Answers aren’t saved.</span><span class="fr">Les réponses ne sont pas enregistrées.</span><span class="de">Antworten werden nicht gespeichert.</span></p>
+        </div>
+        <div class="try-copy">
           <div class="section-menu" id="q-menu">
             <button class="section-button" id="q-section" type="button" aria-haspopup="listbox" aria-expanded="false" aria-controls="q-section-list">
               <span class="section-name" id="q-section-name"></span>
@@ -143,14 +143,14 @@
             </button>
             <ul class="section-list" id="q-section-list" role="listbox" tabindex="-1" aria-label="Thema" data-aria-label-nl="Thema" data-aria-label-en="Theme" data-aria-label-fr="Thème" data-aria-label-de="Thema" hidden></ul>
           </div>
-        </div>
-        <div class="q-phone-wrap">
-          <div class="phone" id="question-phone">
-            <div class="screen">
-              <div class="q-app" id="q-app"></div>
-            </div>
+          <div class="sees">
+            <h3><span class="nl">Wat een match ziet</span><span class="en">What a match sees</span><span class="fr">Ce que voit un match</span><span class="de">Was ein Match sieht</span></h3>
+            <dl>
+            <div data-kind="scale"><dt><span class="nl">Persoonlijkheidsvragen</span><span class="en">Personality questions</span><span class="fr">Questions de personnalité</span><span class="de">Persönlichkeitsfragen</span></dt><dd><span class="nl">Alleen een score per categorie. Je losse antwoorden blijven verborgen.</span><span class="en">Only a score per category. Your single answers stay hidden.</span><span class="fr">Seulement un score par catégorie. Tes réponses une à une restent cachées.</span><span class="de">Nur ein Wert pro Kategorie. Deine einzelnen Antworten bleiben verborgen.</span></dd></div>
+            <div data-kind="basics"><dt><span class="nl">Basisgegevens en dealbreakers</span><span class="en">Basic details and dealbreakers</span><span class="fr">Infos de base et critères éliminatoires</span><span class="de">Basisinfos und Dealbreaker</span></dt><dd><span class="nl">Precies wat je invult, zoals leeftijd, lengte, kinderen en alcohol, plus wat je zoekt in een partner.</span><span class="en">Exactly what you filled in, such as age, height, children and alcohol, plus what you look for in a partner.</span><span class="fr">Exactement ce que tu as rempli, comme l’âge, la taille, les enfants et l’alcool, plus ce que tu cherches chez un partenaire.</span><span class="de">Genau das, was du angibst, etwa Alter, Größe, Kinder und Alkohol, dazu was du bei einer Partnerin oder einem Partner suchst.</span></dd></div>
+            <div data-kind="private"><dt><span class="nl">Religie en geaardheid</span><span class="en">Religion and orientation</span><span class="fr">Religion et orientation</span><span class="de">Religion und Orientierung</span></dt><dd><span class="nl">Alleen of jullie binnen elkaars wensen vallen, niet je antwoord.</span><span class="en">Only whether you fit each other’s wishes, not your answer.</span><span class="fr">Seulement si vous correspondez aux souhaits l’un de l’autre, pas ta réponse.</span><span class="de">Nur, ob ihr zu den Wünschen des anderen passt, nicht deine Antwort.</span></dd></div>
+            </dl>
           </div>
-          <p class="note"><span class="nl">Antwoorden worden niet opgeslagen.</span><span class="en">Answers aren’t saved.</span><span class="fr">Les réponses ne sont pas enregistrées.</span><span class="de">Antworten werden nicht gespeichert.</span></p>
         </div>
       </div>
     </section>
@@ -168,7 +168,7 @@
   </footer>
   <script src="/assets/site.js?v=7"></script>
   <script src="/stop-swiping/assets/chrome.js?v=b10dc02d3f"></script>
-  <script src="/stop-swiping/assets/questions.js?v=150a1d63aa"></script>
-  <script src="/stop-swiping/assets/phone.js?v=3c405e3177"></script>
+  <script src="/stop-swiping/assets/questions.js?v=960fc12a42"></script>
+  <script src="/stop-swiping/assets/phone.js?v=4471f7a5fa"></script>
 </body>
 </html>
