@@ -1,0 +1,83 @@
+/* Privacy en contact: dezelfde kop, letters en voettekst als de voorpagina, maar
+   om te lezen. Geen kaders. Het licht komt alleen uit de schakelaar en het streepje. */
+html.lezen{overflow-x:clip;scroll-snap-type:none;scroll-padding-top:7vh}
+.lezen{--breed:1700px}
+.lezen .kop{position:absolute;padding-inline:calc(max(0px,(100vw - var(--breed))/2) + var(--rand))}
+.lezen .kop a:not(.merk){color:var(--zacht)}
+.lezen .kop [aria-current]{color:#fff!important}
+.lezen main{max-width:var(--breed);margin:auto;padding:0 var(--rand)}
+.lezen h1{font-size:clamp(54px,9.6vw,150px)}
+.aanhef{padding:clamp(76px,13vh,150px) 0 clamp(36px,7vh,84px);display:grid;justify-items:center;text-align:center}
+.aanhef p{font-size:clamp(17px,1.65vw,27px);line-height:1.38;letter-spacing:-.018em;color:#e3e3e6;max-width:30ch;margin-top:.9em;text-wrap:balance}
+.lezen main a:not(.inhoud a,.download){text-decoration:underline;text-decoration-color:#fff5;text-underline-offset:.2em;color:#fff}
+.lezen main a:not(.inhoud a,.download):hover{text-decoration-color:#fff}
+.hartje{position:relative;width:clamp(116px,13vw,214px);aspect-ratio:48/28;margin-bottom:clamp(22px,4vh,44px)}
+/* Het licht straalt buiten de schakelaar, dus het doek is ruimer. */
+.hartje canvas{position:absolute;left:50%;top:50%;width:260%;height:260%;transform:translate(-50%,-50%);pointer-events:none}
+.hartje.stil{background:url(icoon.png) center/contain no-repeat;aspect-ratio:1;border-radius:23%}
+.hartje.stil canvas{display:none}
+
+/* Privacy */
+.inhoud summary{min-height:48px;display:flex;align-items:center;justify-content:space-between;padding:0 1.1em;background:#101118;border-radius:1em;font-weight:550;width:100%}
+.inhoud summary:after{content:"";width:.5em;height:.5em;border-right:2px solid;border-bottom:2px solid;transform:translateY(-.12em) rotate(45deg);transition:transform .2s}
+.inhoud[open] summary:after{transform:translateY(.12em) rotate(225deg)}
+.inhoud ol{position:relative;list-style:none;padding:.7em 0 0}
+.inhoud a{display:block;padding:.55em 1.1em;line-height:1.3;color:var(--zacht);letter-spacing:-.01em}
+.inhoud a:hover{color:#fff;text-decoration:none}
+.beleid{max-width:44rem;padding:clamp(28px,5vh,48px) 0 10vh;font-size:clamp(17px,1.16vw,20px);line-height:1.58;color:var(--zacht);overflow-wrap:break-word;hyphens:auto}
+.beleid .datum{color:#fff;font-weight:550}
+.beleid h2,.beleid h3{color:#fff;hyphens:manual;text-wrap:balance}
+.beleid h2{font-size:clamp(27px,2.5vw,42px);letter-spacing:-.045em;line-height:1.08;padding:0;margin:2.1em 0 .6em}
+.beleid h3{font-size:1.18em;letter-spacing:-.025em;line-height:1.25;font-weight:600;margin:1.9em 0 .4em}
+.beleid h2+h3{margin-top:1em}
+.beleid p+p,.beleid p+.tabel{margin-top:.95em}
+.lezen main a[href^=mailto]{hyphens:none;white-space:nowrap}
+.beleid strong{color:#fff;font-weight:600}
+.tabel{display:block;width:100%;font-size:.92em;line-height:1.48}
+.tabel :is(thead,tbody){display:block}
+.tabel tr{display:grid;gap:.3em 2em;padding:1.15em 0}
+.tabel tr+tr{border-top:1px solid #ffffff1c}
+.tabel td{padding:0}
+.tabel td:first-child{color:#fff;font-weight:550}
+.tabel td[data-kop]:before{content:attr(data-kop);display:block;font-size:.86em;color:#8f8f98}
+.tabel thead{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+
+/* Contact */
+.contact{display:grid;gap:clamp(44px,8vh,72px);padding-bottom:10vh}
+.mail p{color:var(--zacht);font-size:clamp(17px,1.16vw,20px);line-height:1.5;margin-top:1.4em;max-width:34ch}
+.uitleg h2{font-size:clamp(22px,1.8vw,31px);letter-spacing:-.04em;line-height:1.12;padding:0}
+.uitleg p{color:var(--zacht);font-size:clamp(17px,1.16vw,20px);line-height:1.5;margin:.55em 0 0;max-width:34ch}
+.uitleg p+h2{margin-top:1.7em}
+
+.lezen .qr{display:none}
+@media(min-width:1000px){
+ .aanhef{justify-items:start;text-align:left;grid-template-columns:1fr auto;column-gap:4vw;align-items:end}
+ .aanhef>*{grid-column:1}
+ .hartje{grid-column:2;grid-row:1/3;margin:0 clamp(30px,6vw,110px) clamp(10px,2vh,24px) 0;align-self:center;width:clamp(170px,17vw,270px)}
+ .boek{display:grid;grid-template-columns:minmax(0,17rem) minmax(0,44rem);gap:clamp(36px,5.5vw,100px);align-items:start}
+ .inhoud{position:sticky;top:5vh;max-height:90vh;overflow-y:auto;scrollbar-width:none;font-size:15px}
+ .inhoud[open]{width:auto}
+ .inhoud[open] summary{display:none}
+ .inhoud ol{padding:.2em 0}
+ .inhoud ol:before{content:"";position:absolute;left:3px;top:.45em;width:3px;height:calc(var(--h,0px) - .9em);transform:translateY(var(--y,0));background:#a7dbff;border-radius:4px;box-shadow:0 0 6px 1px #37caff,0 0 18px 2px #2952ff;transition:transform .32s cubic-bezier(.2,.8,.2,1),height .2s}
+ .inhoud a{padding:.5em 0 .5em 1.5em}
+ .inhoud [aria-current]{color:#fff}
+ .beleid{padding-top:.2em}
+ .beleid>.datum+h2{margin-top:1.2em}
+ .contact{max-width:40rem}
+}
+@media(min-width:1200px) and (min-height:530px){
+ .lezen .qr{display:flex}
+ /* Rechts blijft plek vrij voor de QR-code. */
+ .boek,.contact{padding-right:max(0px,calc(250px - var(--rand) - max(0px,(100vw - var(--breed))/2)))}
+ .contact{max-width:none;grid-template-columns:minmax(0,40rem) minmax(0,1fr);gap:clamp(36px,5.5vw,100px);align-items:start}
+}
+@media(min-width:1000px) and (min-height:530px){
+ .tabel.drie tr{grid-template-columns:1.05fr 1fr 1.15fr}
+ .tabel.twee tr{grid-template-columns:1fr 2fr}
+ .tabel thead{position:static;width:auto;height:auto;clip-path:none;color:#8f8f98;text-align:left}
+ .tabel th{font-weight:400;padding:0}
+ .tabel thead tr{padding:.4em 0}
+ .tabel tbody tr:first-child{border-top:1px solid #ffffff1c}
+ .tabel td[data-kop]:before{display:none}
+}
